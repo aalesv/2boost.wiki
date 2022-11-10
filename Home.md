@@ -1,1 +1,1 @@
-Welcome to the 2boost wiki!
+2Boost is another Subaru mod for SH7055 and SH7058 CPU based ECUs.
