@@ -5,4 +5,4 @@
 
 You can switch boost tables at any time by pressing Cruise button. When Cruise light is off main boost table is used. When Cuise light is on alternate boost table is used.
 
-When Check Engine light comes up cruise is disabled and only main boost table is used. You can not switch to alternate boost table with Check Engine and blinking Cruise indicator.
+When Check Engine light comes up cruise is disabled and only main boost table is used. You cannot switch to alternate boost table with Check Engine and blinking Cruise indicator.
