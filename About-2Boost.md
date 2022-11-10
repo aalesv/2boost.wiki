@@ -1,5 +1,3 @@
-# About 2Boost
-
 2Boost is another Subaru mod for SH7055 and SH7058 CPU based ECUs.
 
 There are many other excellent mods, such as MerpMod, DimeMod etc., but they are mostly manual transmission oriented, they have rich functionality and they are complex to tune.
