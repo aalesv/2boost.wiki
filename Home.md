@@ -9,3 +9,7 @@
 [How to use](./How-to-use)
 
 [How it works](./How-it-works)
+
+[How to build](./How-to-build)
+
+[how to tune]9./How-to-tune)
