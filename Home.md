@@ -12,4 +12,4 @@
 
 [How to build](./How-to-build)
 
-[how to tune](./How-to-tune)
+[How to tune](./How-to-tune)
