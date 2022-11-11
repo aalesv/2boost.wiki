@@ -4,8 +4,8 @@
 
 ## Table of contents
 
-[About 2Boost](../About-2Boost)
+[About 2Boost](./About-2Boost)
 
-[How to use](../How-to-use)
+[How to use](./How-to-use)
 
-[How it works](../How-it-works)
+[How it works](./How-it-works)
