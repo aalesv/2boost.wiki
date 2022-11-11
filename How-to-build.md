@@ -1,0 +1,77 @@
+### Limitations
+
+Currently you can build only on Windows
+
+### Install required software
+
+Install GNUSH toolchain https://llvm-gcc-renesas.com/
+
+If you have HEW (High-performance Embedded Workshop) by Renesas installed most likely toolchain is already installed
+
+Install Swiss File Knife https://sourceforge.net/projects/swissfileknife/
+
+### Prepare environment
+
+Add path to `make` utility to PATH environment variable
+
+Get 2Boost sources
+
+Edit `Makefile`:
+
+* Edit `BIN` variable so that it contains full path to GNUSH toolchain binaries folder
+
+* Edit `SFK` variable so that it contains full path to `sfkx64.exe`
+
+### Build
+
+Copy your ROM to `ROM\` folder of 2Boost sources and rename it with corresponding CAL id. For example if your rom has CAL ID A8DK100P, rename it to `A8DK100P.bin`
+
+Open command line and go to 2Boost sources folder
+
+Run `make your_cal_id DOPATCH=-yes`
+
+The result is `build\your_cal_id-patched.bin` file
+
+Example:
+
+`make A8DK100P DOPATCH=-yes`
+
+will produce `build\A8DK100P-patched.bin`
+
+N.B. Correct checksums before flashing!
+
+### Build (advanced)
+
+If you does not specify `DOPATCH=-yes`, no patching is done.
+
+You can specify `orig-rom=path\to\your\rom.bin` instead of copying it to `ROM\` folder. The result will still be `build\your_cal_id-patched.bin` file.
+
+Example:
+
+`make A8DK100P orig-rom=c:\temp\read-image.bin DOPATCH=-yes`
+
+will produce `build\A8DK100P-patched.bin`
+
+N.B. Do not use `orig-rom=path\to\your\rom.bin` when running `make all` command
+
+### make targets
+
+`make all`
+
+Build all CAL IDs. Specify DOPATCH=-yes to patch your ROMs.
+
+`make CALID`
+
+Specify CALID to build only that target, for example 'make A8DK100P' will build files only for A8DK100P. Specify DOPATCH=-yes to patch your ROM.
+
+`make clean`
+
+Clean build directory.
+
+`make help`
+
+Help message.
+
+`make list`
+
+List for possible CAL IDs.
