@@ -58,7 +58,7 @@ N.B. Do not use `orig-rom=path\to\your\rom.bin` when running `make all` command
 
 `make all`
 
-Build all CAL IDs. Specify DOPATCH=-yes to patch your ROMs.
+Build all CAL IDs. Specify `DOPATCH=-yes` to patch your ROMs.
 
 `make CALID`
 
