@@ -62,7 +62,7 @@ Build all CAL IDs. Specify DOPATCH=-yes to patch your ROMs.
 
 `make CALID`
 
-Specify CALID to build only that target, for example 'make A8DK100P' will build files only for A8DK100P. Specify DOPATCH=-yes to patch your ROM.
+Specify CALID to build only that target, for example 'make A8DK100P' will build files only for A8DK100P. Specify `DOPATCH=-yes` to patch your ROM.
 
 `make clean`
 
