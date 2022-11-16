@@ -133,6 +133,6 @@ ROM:00019A24 loc_19A24:                              ; CODE XREF: sub_195C0+452
 ROM:00019A24                 mov.l   #unk_FFFF6662, r7        <-- Cruise system on/off flag, you need this address
 </pre>
 
-Note that for SH7055 this subroutine may slightly differ. So, the address for cruise system on/off flag in this example is `FFFF6662`. In header file define `P_CRUISE_STATE_ADDRESS` symbol.
+Note that for SH7055 this subroutine may slightly differ. So, the address for cruise system on/off flag in this example is `0xFFFF6662`. In header file define `P_CRUISE_STATE_ADDRESS` symbol.
 
 Now you need to define ROM_HOLE symbol for ROM hole address (unused space in ROM) and RAM_HOLE symbol for RAM hole address (unused space in RAM). You need to examine dissassembled ROM and find ROM and RAM regions without xrefs to them. Keep in mind that 2Boost mod takes about 1Kb. Also keep in mind that SH7055 CPU has less RAM and ROM than SH7058.
