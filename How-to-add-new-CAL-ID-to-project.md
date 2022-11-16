@@ -40,6 +40,6 @@ ROM:00017DA4                 jsr     @r14 ; loc_2150           <-- Calc 3D table
 ROM:00017F8C off_17F8C:      .data.l loc_2150        ; DATA XREF: sub_17D42+4E
 ```
 
-Entry point address is `0x00017F8C`, write it down - you'll need it later for making XML definitions file.
+Mod enable switch address is `0x00017F8C`, write it down - you'll need it later for making XML definitions file.
 
-Calc 3D function address is `0x2150`, define `ORIG_CALC_3D_FUNCTION_ADDRESS` symbol.
+Calc 3D function address is `0x00002150`, define `ORIG_CALC_3D_FUNCTION_ADDRESS` symbol.
