@@ -48,7 +48,7 @@ Calc 3D function address is `0x00002150`, define `ORIG_CALC_3D_FUNCTION_ADDRESS`
 
 Now find address for cruise control on/off variable:
 
-Go to `SsmGet_Switches_63_64_65_66_67_132_68_133` function address. You should see something like this:
+* Go to `SsmGet_Switches_63_64_65_66_67_132_68_133` function address. You should see something like this:
 
 <pre>
 ROM:0004ECE2 SsmGet_Switches_63_64_65_66_67_132_68_133:
@@ -64,7 +64,7 @@ ROM:0004ECF0                 add     #h'14, r1
 ROM:0004ECF2                 jsr     @r3 ; sub_1A00C        <-- You need this sub
 </pre>
 
-Jump to the second `jsr` call, in this case to `sub_1A00C`. You should see something like this:
+* Jump to the second `jsr` call, in this case to `sub_1A00C`. You should see something like this:
 
 <pre>
 ROM:0001A00C sub_1A00C:                              ; CODE XREF: ROM:0004ECF2
@@ -95,7 +95,7 @@ ROM:000195CE                 bra     loc_199EC  <-- You need this call
 ROM:000195D0                 lds.l   @r15+, pr
 </pre>
 
-Jump to the last call address. You should see something like this:
+* Jump to the last call address. You should see something like this:
 
 <pre>
 ROM:000199EC loc_199EC:                              ; CODE XREF: sub_195C0+E
