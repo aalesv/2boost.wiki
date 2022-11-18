@@ -1,10 +1,12 @@
 ### Limitations
 
-Currently you can build only on Windows
+Build process currently tested under Windows and under Debian on WSL2.
 
 ### Install required software
 
 Install GNUSH toolchain https://llvm-gcc-renesas.com/
+
+It may be tricky to install i386 toolchain rpm on x64 *nix, but it is possible
 
 If you have HEW (High-performance Embedded Workshop) by Renesas installed most likely toolchain is already installed
 
@@ -18,7 +20,7 @@ Get 2Boost sources
 
 Edit `Makefile`:
 
-* Edit `BIN` variable so that it contains full path to GNUSH toolchain binaries folder
+* Edit `WINBIN` (if you are using Windows) variable or `NIXBIN` (if you are using *nix) variable so that it contains full path to GNUSH toolchain binaries folder
 
 * Edit `SFK` variable so that it contains full path to `sfkx64.exe`
 
@@ -62,7 +64,7 @@ Build all CAL IDs. Specify `DOPATCH=-yes` to patch your ROMs.
 
 `make CALID`
 
-Specify CALID to build only that target, for example 'make A8DK100P' will build files only for A8DK100P. Specify `DOPATCH=-yes` to patch your ROM.
+Specify CALID to build only that target, for example `make A8DK100P` will build files only for A8DK100P. Specify `DOPATCH=-yes` to patch your ROM.
 
 `make clean`
 
