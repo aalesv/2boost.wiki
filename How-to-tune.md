@@ -4,7 +4,7 @@ Install 2Boost RomRaider definitions:
 
 * Copy `RR_2BOOST.xml` from `xml\` folder of 2Boost sources to folder with your RomRaider definitions
 
-* In RomRaider definition manager add `RR_2BOOST.xml` to your definitions list and place it the topmost
+* Open RomRaider definition manager, add `RR_2BOOST.xml` to your definitions list and place it the topmost
 
 ### Tune
 
