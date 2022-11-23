@@ -1,6 +1,6 @@
 ### Limitations
 
-Build process currently tested under Windows and under Debian on WSL2.
+Build process currently tested under Windows and under Debian on WSL2. If operating system is incorrectly detected (most likely it will happen when using Cygwin) set `WINDOWS` variable to 0 if environment is Unix-like and 1 for Windows-like environment. For example run `make YOUR_CAL_ID WINDOWS=0` when using Cygwin.
 
 ### Install required software
 
