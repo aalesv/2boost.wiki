@@ -162,7 +162,7 @@ ROM:00013F54                 jsr     @r2 ; sub_BE8F8             <-- Calc 3D tab
 ROM:00013F56                 nop
 </pre>
 
-* Go to line `mov.l   #loc_????, r14` and then jump to data xref from. You should see something like this:
+* Go to line `mov.l   #sub_????, r2` and then jump to data xref from. You should see something like this:
 
 ```
 ROM:00014024 off_14024:      .data.l sub_BE8F8       ; DATA XREF: sub_13F24+2E
