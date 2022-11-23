@@ -10,8 +10,8 @@ Install 2Boost RomRaider definitions:
 
 Open 2Boost patched ROM with RomRaider. If it prompts for checksum correction, agree.
 
-All tables are located in 2Boost group
+All tables specific to 2Boost mod are located in 2Boost group
 
-* Boost Hack table is responsible for enabling / disabling 2Boost globally
+* `Boost Hack table` is responsible for enabling / disabling 2Boost globally
 
-* Target Boost map 2 table is second boost table. Tune it same way as you tune Target Boost table
+* `Target Boost map 2` table is second boost table. Tune it same way as you tune Target Boost table
