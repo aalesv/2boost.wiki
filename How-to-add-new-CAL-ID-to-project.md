@@ -6,7 +6,7 @@ There are two major types of ROMs for SH7055/SH7058 based ECUs that differs sign
 
 ### Preparation
 
-Disassemble ROM. Then mark up ROM, for examle with XmlToIdc.exe
+Disassemble ROM. Then mark up ROM, for example with XmlToIdc.exe
 
 ### Creating header file for earlier ROM
 
@@ -14,7 +14,7 @@ Create `include\YOUR-CALID.h`
 
 Define `CALID` symbol, it's needed by version string.
 
-In ROM find `Table_Target_Boost` address, define `ORIG_TABLE_TARGET_BOOST_ADRESS` symbol.
+In ROM find `Table_Target_Boost` address, define `ORIG_TABLE_TARGET_BOOST_ADDRESS` symbol.
 
 Find address for calc 3D table function and 2Boost mod enable switch address:
 
@@ -135,13 +135,13 @@ ROM:00019A24                 mov.l   #unk_FFFF6662, r7        <-- Cruise system 
 
 Note that for SH7055 this subroutine may slightly differ. So, the address for cruise system on/off flag in this example is `0xFFFF6662`. Define `P_CRUISE_STATE_ADDRESS` symbol in header file.
 
-Earlier ROMs set a bit when criuse is disabled and clear it when cruise is enabled so use this definition
+Earlier ROMs set a bit when cruise is disabled and clear it when cruise is enabled so use this definition
 
 `#define P_CRUISE_STATE_MASK_CRUISE_DISABLED ((unsigned char)8)`
 
-Now you need to define `ROM_HOLE` symbol for ROM hole address (unused space in ROM) and `RAM_HOLE` symbol for RAM hole address (unused space in RAM). You need to examine dissassembled ROM and find ROM and RAM regions without xrefs to them. Keep in mind that 2Boost mod takes about 1Kb. Also keep in mind that SH7055 CPU has less RAM and ROM than SH7058.
+Now you need to define `ROM_HOLE` symbol for ROM hole address (unused space in ROM) and `RAM_HOLE` symbol for RAM hole address (unused space in RAM). You need to examine disassembled ROM and find ROM and RAM regions without xrefs to them. Keep in mind that 2Boost mod takes about 1Kb. Also keep in mind that SH7055 CPU has less RAM and ROM than SH7058.
 
-Define `TBL_TARGET_BOOST2_X_AXIS` symbol. Copy numbers from `Target Boost` table `Trottle Plate Opening Angle` header column in Raw Value mode.
+Define `TBL_TARGET_BOOST2_X_AXIS` symbol. Copy numbers from `Target Boost` table `Throttle Plate Opening Angle` header column in Raw Value mode.
 
 Define `TBL_TARGET_BOOST2_Y_AXIS` symbol. Copy numbers from `Target Boost` table `Engine Speed` header row.
 
@@ -153,7 +153,7 @@ Create `include\YOUR-CALID.h`
 
 Define `CALID` symbol, it's needed by version string.
 
-In ROM find `Table_Target_Boost` address, define `ORIG_TABLE_TARGET_BOOST_ADRESS` symbol.
+In ROM find `Table_Target_Boost` address, define `ORIG_TABLE_TARGET_BOOST_ADDRESS` symbol.
 
 Find address for calc 3D table function and 2Boost mod enable switch address:
 
@@ -222,7 +222,7 @@ ROM:00018888                 lds.l   @r15+, pr
 * Jump to the last call address. You should see something like this:
 
 <pre>
-ROM:00018AC0 loc_18AC0:                              ; CODE XREF: sub_18878+Ej
+ROM:00018AC0 loc_18AC0:                              ; CODE XREF: sub_18878
 ROM:00018AC0                 stc.l   gbr, @-r15            <b><u><-- You jumped here</u></b>
 ROM:00018AC2                 mov.l   #byte_FFFF620F, r0    <-- GBR base address
 ROM:00018AC4                 ldc     r0, gbr
@@ -331,13 +331,13 @@ ROM:00018B70                 ldc.l   @r15+, gbr
 
 To calculate cruise on/off flag address add corresponding offset to GBR. In this example `0xFFFF620F + 0x3 = 0xFFFF6212`. So cruise on/off flag address is `0xFFFF6212`. Define `P_CRUISE_STATE_ADDRESS` symbol in header file
 
-Later ROMs set 1 when criuse is enabled and 0 when cruise is disabled so use this definition
+Later ROMs set 1 when cruise is enabled and 0 when cruise is disabled so use this definition
 
 `#define P_CRUISE_STATE_MASK_CRUISE_ENABLED ((unsigned char)1)`
 
-Now you need to define `ROM_HOLE` symbol for ROM hole address (unused space in ROM) and `RAM_HOLE` symbol for RAM hole address (unused space in RAM). You need to examine dissassembled ROM and find ROM and RAM regions without xrefs to them. Keep in mind that 2Boost mod takes about 1Kb.
+Now you need to define `ROM_HOLE` symbol for ROM hole address (unused space in ROM) and `RAM_HOLE` symbol for RAM hole address (unused space in RAM). You need to examine disassembled ROM and find ROM and RAM regions without xrefs to them. Keep in mind that 2Boost mod takes about 1Kb.
 
-Define `TBL_TARGET_BOOST2_X_AXIS` symbol. Copy numbers from `Target Boost` table `Trottle Plate Opening Angle` header column in Raw Value mode.
+Define `TBL_TARGET_BOOST2_X_AXIS` symbol. Copy numbers from `Target Boost` table `Throttle Plate Opening Angle` header column in Raw Value mode.
 
 Define `TBL_TARGET_BOOST2_Y_AXIS` symbol. Copy numbers from `Target Boost` table `Engine Speed` header row.
 
