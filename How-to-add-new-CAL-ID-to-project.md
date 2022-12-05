@@ -342,3 +342,46 @@ Define `TBL_TARGET_BOOST2_X_AXIS` symbol. Copy numbers from `Target Boost` table
 Define `TBL_TARGET_BOOST2_Y_AXIS` symbol. Copy numbers from `Target Boost` table `Engine Speed` header row.
 
 Define table size. Define TARGET_BOOST_X_COUNT and TARGET_BOOST_Y_COUNT corresponding to numbers count above.
+
+### Building ROM
+
+Build ROM as described in [How to build](./How-to-build) section. Take a look at the addresses of objects, you'll need them when creating defs.
+
+### Creating RomRaider definitions
+
+First create base definitions file for your CAL ID.
+
+* Copy defs for your CAL ID to `RR_2BOOST.xml` file. Do not copy `32BITBASE` part.
+
+* Rename `xmlid` from `<xmlid>CALID</xmlid>` to `<xmlid>2Boost CALID</xmlid>`.
+
+* Delete `internalidaddress` and `internalidstring` tags.
+
+Then create definitions for your CAL ID.
+
+* Make a copy of base definitions for your CAL ID you just created
+
+* Rename `xmlid` to `<xmlid>2Boost CALID MAJOR_VERSION</xmlid>`, where MAJOR_VERSION is major version number, for example `0001` for 2Boost ver 1.x
+
+* Set `internalidaddress` tag to address of `_VERSION` object
+
+* Set `internalidstring` tag identical to `xmlid` tag
+
+* Delete all tables from this definition
+
+* Add `Boost Hack` table definition. Set `storageaddress` tag to mod enable switch address you wrote down in the "Creating header file" step. Set `data` for enable state equal to ROM Hole address. Set `data` for disable state equal to calc 3D function address.
+
+* Add table named "Target Boost map 2" if you have 512Kb ROM and "Target Boost map 2 " (with space at end) if you have 1Mb ROM. Use addresses from build script output. Specify correct table size.
+
+Test your defs.
+
+* Open patched ROM, open `Boost Hack` table. Switch should be in disabled state. If it's not, you entered incorrect mod enable switch address.
+
+* Open Target Boost map 2 table. Check that it is displayed correctly.
+
+### Test new ROM
+
+Enable `Boost Hack` switch and test patched ROM with HEW simulator, simsh or whatever you prefer. Ensure that program calls 2Boost patch and successfully returns or else you'll brick your ECU.
+
+### Update logger definitions
+
