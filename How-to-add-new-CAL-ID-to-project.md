@@ -385,3 +385,8 @@ Enable `Boost Hack` switch and test patched ROM with HEW simulator, simsh or wha
 
 ### Update logger definitions
 
+More detail instructions are beyond the scope of this manual.
+
+Add cruise on/off flag address you found earlier to logger defs.
+
+Mod variables addresses start at `RAM_HOLE` address you defined earlier. Add them to logger defs.
