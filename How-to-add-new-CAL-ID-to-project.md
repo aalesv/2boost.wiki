@@ -205,7 +205,7 @@ ROM:00053990                 mov.b   @r2, r14
 
 Take a look at address marked with star - `0xFFFF6210`. Usually cruise on/off flag locates two bytes further, in this example at `0xFFFF6212`.
 
-There's usual way to find cruise on/off flag address. Address `0xFFFF6209` is an address for cruise buttons flag - it contains information if cruise button is pressed or not. Jump to this address. Then jump to the first xref to this address. Go to the start of the subroutine. Jump to the first xref to this subroutine. You should see something like this:
+There is also a usual way to find cruise on/off flag address. Address `0xFFFF6209` is an address for cruise buttons flag - it contains information if cruise button is pressed or not. Jump to this address. Then jump to the first xref to this address. Go to the start of the subroutine. Jump to the first xref to this subroutine. You should see something like this:
 
 <pre>
 ROM:00018878                 sts.l   pr, @-r15
@@ -351,7 +351,7 @@ Build ROM as described in [How to build](./How-to-build) section. Take a look at
 
 First create base definitions file for your CAL ID.
 
-* Copy defs for your CAL ID to `RR_2BOOST.xml` file. Do not copy `32BITBASE` part.
+* Copy regular defs for your CAL ID to `RR_2BOOST.xml` file. Do not copy `32BITBASE` part.
 
 * Rename `xmlid` from `<xmlid>CALID</xmlid>` to `<xmlid>2Boost CALID</xmlid>`.
 
@@ -375,7 +375,7 @@ Then create definitions for your CAL ID.
 
 Test your defs.
 
-* Open patched ROM, open `Boost Hack` table. Switch should be in disabled state. If it's not, you entered incorrect mod enable switch address.
+* Open patched ROM, open `Boost Hack` table. Switch should be in disabled state. If it's not, something went wrong and you should check `Boost Hack` table def.
 
 * Open Target Boost map 2 table. Check that it is displayed correctly.
 
