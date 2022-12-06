@@ -26,7 +26,7 @@ Edit `Makefile`:
 
 ### Build
 
-Copy your ROM to `ROM\` folder of 2Boost sources and rename it with corresponding CAL id. For example if your rom has CAL ID A8DK100P, rename it to `A8DK100P.bin`
+Copy your ROM to `ROM\` folder of 2Boost sources and rename it with corresponding CAL id. For example if your ROM has CAL ID A8DK100P, rename it to `A8DK100P.bin`
 
 Open command line and go to 2Boost sources folder
 
@@ -44,7 +44,7 @@ N.B. Correct checksums before flashing!
 
 ### Build (advanced)
 
-If you does not specify `DOPATCH=-yes`, no patching is done.
+If you do not specify `DOPATCH=-yes`, no patching is done.
 
 You can specify `orig-rom=path\to\your\rom.bin` instead of copying it to `ROM\` folder. The result will still be `build\your_cal_id-patched.bin` file.
 
