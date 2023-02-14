@@ -388,7 +388,7 @@ Then create definitions for your CAL ID.
 
 * Make a copy of base definitions for your CAL ID you just created
 
-* Rename `xmlid` to `<xmlid>2Boost CALID MAJOR_VERSION</xmlid>`, where MAJOR_VERSION is major version number, for example `0001` for 2Boost ver 1.x
+* Rename `xmlid` to `<xmlid>2Boost CALID MAJOR_VERSION</xmlid>`, where MAJOR_VERSION is major version number, for example `0002` for 2Boost ver 2.x
 
 * Set `internalidaddress` tag to address of `_VERSION` object
 
