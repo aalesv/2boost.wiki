@@ -353,6 +353,8 @@ First create base definitions file for your CAL ID.
 
 * Copy regular defs for your CAL ID to `RR_2BOOST.xml` file. Do not copy `32BITBASE` part.
 
+* <u>Only if you are using definitions file from 2Boost version 2 and later</u> set `base` to `2BOOST BASE`, eq `<rom base="2BOOST BASE">`. **Skip this step if you are using definition file from 2Boost version 1.x**
+
 * Rename `xmlid` from `<xmlid>CALID</xmlid>` to `<xmlid>2Boost CALID</xmlid>`.
 
 * Delete `internalidaddress` and `internalidstring` tags.
@@ -360,6 +362,8 @@ First create base definitions file for your CAL ID.
 Then create definitions for your CAL ID.
 
 * Make a copy of base definitions for your CAL ID you just created
+
+* Set `base` to `2Boost CALID`, for example `<rom base="2Boost A8DH100P">`
 
 * Rename `xmlid` to `<xmlid>2Boost CALID MAJOR_VERSION</xmlid>`, where MAJOR_VERSION is major version number, for example `0001` for 2Boost ver 1.x
 
