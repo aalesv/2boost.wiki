@@ -77,3 +77,7 @@ Help message.
 `make list`
 
 List for possible CAL IDs.
+
+`make test`
+
+Build test ROM. Specify `CALID='CALID'` to build only that target, or `CALID=all` to make all targets. Specify `DOPATCH=-yes` to patch your ROM.
