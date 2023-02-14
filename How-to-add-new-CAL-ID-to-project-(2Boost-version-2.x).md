@@ -388,6 +388,8 @@ Then create definitions for your CAL ID.
 
 * Make a copy of base definitions for your CAL ID you just created
 
+* Set `base` to `2Boost CALID`, for example `<rom base="2BOOST A8DH100P">`
+
 * Rename `xmlid` to `<xmlid>2Boost CALID MAJOR_VERSION</xmlid>`, where MAJOR_VERSION is major version number, for example `0002` for 2Boost ver 2.x
 
 * Set `internalidaddress` tag to address of `_VERSION` object
