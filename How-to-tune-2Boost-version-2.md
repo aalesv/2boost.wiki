@@ -12,13 +12,19 @@ Open 2Boost patched ROM with RomRaider. If it prompts for checksum correction, a
 
 All tables specific to 2Boost mod are located in groups which names start with 2Boost.
 
-* `2Boost settings` group contains global 2Boost settings. 
+#### Global settings
+
+`2Boost settings` group contains global 2Boost settings. 
 
 `Map Switch Input` table controls how one switch maps.
 
-If ROM does not have Si-Drive, when `Disabled` selected, 2Boost maps not used. When `Cruise On/Off` selected, 2Boost map 1 used when cruise is off, map 2 used when cruise is on.
+##### ROM without Si-Drive support
 
-If ROM has Si-Drive support, when `Disabled` selected, 2Boost maps not used. When `Cruise On/Off` selected, 2Boost `SI-Drive Intelligent` map used when cruise is off, `SI-Drive Sport` map used when cruise is on. When `SI-Drive Switch` selected, 2Boost map used according to selected SI-Drive mode - Intelligent, Sport or Sport Sharp
+When `Disabled` selected, 2Boost maps not used. When `Cruise On/Off` selected, 2Boost map 1 used when cruise is off, map 2 used when cruise is on.
+
+##### ROM with Si-Drive support
+
+When `Disabled` selected, 2Boost maps not used. When `Cruise On/Off` selected, 2Boost `SI-Drive Intelligent` map used when cruise is off, `SI-Drive Sport` map used when cruise is on. When `SI-Drive Switch` selected, 2Boost map used according to selected SI-Drive mode - Intelligent, Sport or Sport Sharp.
 
 #### Boost control
 
