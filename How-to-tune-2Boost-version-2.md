@@ -20,15 +20,15 @@ All tables specific to 2Boost mod are located in groups which names start with 2
 
 ##### ROM without Si-Drive support
 
-When `Disabled` selected, 2Boost maps not used. When `Cruise On/Off` selected, 2Boost map 1 used when cruise is off, map 2 used when cruise is on.
+When `Disabled` selected, 2Boost maps not used. When `Cruise On/Off` selected, 2Boost map 1 used when cruise is off, map 2 used when cruise is on if the corresponding hack is enabled.
 
 ##### ROM with Si-Drive support
 
-When `Disabled` selected, 2Boost maps not used. When `Cruise On/Off` selected, 2Boost `SI-Drive Intelligent` map used when cruise is off, `SI-Drive Sport` map used when cruise is on. When `SI-Drive Switch` selected, 2Boost map used according to selected SI-Drive mode - Intelligent, Sport or Sport Sharp.
+When `Disabled` selected, 2Boost maps not used. When `Cruise On/Off` selected, 2Boost `SI-Drive Intelligent` map used when cruise is off, `SI-Drive Sport` map used when cruise is on if the corresponding hack is enabled. When `SI-Drive Switch` selected, 2Boost map used according to selected SI-Drive mode - Intelligent, Sport or Sport Sharp if the corresponding hack is enabled.
 
 #### Boost control
 
-`2Boost - Boost Control - Target` group contains boost control settings and tables
+`2Boost - Boost Control - Target` group contains boost control settings and tables.
 
 `Boost Target Hack` table is responsible for enabling / disabling 2Boost Boost Target hack.
 
@@ -36,7 +36,7 @@ When `Disabled` selected, 2Boost maps not used. When `Cruise On/Off` selected, 2
 
 #### Wastegate contol
 
-`2Boost - Boost Control - Wastegate` group contains wastegate control settings and tables
+`2Boost - Boost Control - Wastegate` group contains wastegate control settings and tables.
 
 `Wastegate Hack` table is responsible for enabling / disabling 2Boost Wastegate hack.
 
@@ -46,7 +46,7 @@ When `Disabled` selected, 2Boost maps not used. When `Cruise On/Off` selected, 2
 
 #### Open loop fueling control
 
-`2Boost - Fueling - Primary Open Loop` group contains open loop control settings and tables
+`2Boost - Fueling - Primary Open Loop` group contains open loop control settings and tables.
 
 `Fueling Hack` table is responsible for enabling / disabling 2Boost fueling hack.
 
@@ -54,7 +54,7 @@ When `Disabled` selected, 2Boost maps not used. When `Cruise On/Off` selected, 2
 
 #### Ignition timing control
 
-`2Boost - Ignition Timing - Advance` group contains ignition timing settings and tables
+`2Boost - Ignition Timing - Advance` group contains ignition timing settings and tables.
 
 `Timing Hack` table is responsible for enabling / disabling 2Boost timing hack.
 
@@ -62,7 +62,7 @@ When `Disabled` selected, 2Boost maps not used. When `Cruise On/Off` selected, 2
 
 #### Variable Valve Timing (AVCS) control
 
-`2Boost - Variable Valve Timing (AVCS)` group contains AVCS settings and tables
+`2Boost - Variable Valve Timing (AVCS)` group contains AVCS settings and tables.
 
 `Intake AVCS Hack` table is responsible for enabling / disabling 2Boost intake AVCS hack.
 
@@ -74,7 +74,7 @@ When `Disabled` selected, 2Boost maps not used. When `Cruise On/Off` selected, 2
 
 #### Throttle control
 
-`2Boost - Drive-by-Wire Throttle (DBW)` group contains AVCS settings and tables
+`2Boost - Drive-by-Wire Throttle (DBW)` group contains throttle plate settings and tables.
 
 `Target Throttle Plate Position Hack` table is responsible for enabling / disabling 2Boost throttle hack.
 
