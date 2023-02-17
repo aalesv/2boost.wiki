@@ -25,15 +25,15 @@ To override any var including target specific vars set in `Makefile` set the var
 
 `make tests` defines debug symbol and then builds.
 
-During build all intermediate files places into build directory.
+During build, all intermediate files are placed into build directory.
 
-All src\*.c files compiles and then links into one file named `CALID.out` aligned at entry point. Entry point takes from corresponding `include\target\CALID.txt` file.
+All src\*.c files compile and then link into one file named `CALID.out` aligned at entry point. Entry point takes from corresponding `include\target\CALID.txt` file.
 
 Then all unneeded strips and file converts to true binary named `CALID.bin` ready to patch.
 
 Original ROM file copies from `ROM` directory (can be changed by setting orig-rom) to build directory and renames to `CALID-patched.bin`.
 
-<u>By default no patching is done</u> and this is indicated by word 'simulating' in command output:
+<u>By default, no patching is done</u> and this is indicated by word 'simulating' in command output:
 
 <pre>
 Patching ROM...
