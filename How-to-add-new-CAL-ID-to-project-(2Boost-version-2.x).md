@@ -10,7 +10,7 @@ Disassemble ROM. Then mark up ROM, for example with XmlToIdc.exe
 
 ### Creating header file for earlier ROM
 
-Create `include\YOUR-CALID.h`
+Create `include\target\YOUR-CALID.h`
 
 Define `CALID` symbol, it's needed by version string.
 
@@ -149,13 +149,13 @@ Put RAM_HOLE definition in CALID.h file, for example:
 
 `#define RAM_HOLE (0xFFFF9900)`
 
-Put ROM_HOLE definition in CALID.txt (this file will be included by linker), for example:
+Put ROM_HOLE definition in `include\target\CALID.txt` (this file will be included by linker), for example:
 
 `ROM_HOLE = 0x0008F000;`
 
 ### Creating header file for later ROM
 
-Create `include\YOUR-CALID.h`
+Create `include\target\YOUR-CALID.h`
 
 Define `CALID` symbol, it's needed by version string.
 
@@ -364,7 +364,7 @@ Put RAM_HOLE definition in CALID.h file, for example:
 
 `#define RAM_HOLE (0xFFFF611E)`
 
-Put ROM_HOLE definition in CALID.txt (this file will be included by linker), for example:
+Put ROM_HOLE definition in `include\target\CALID.txt` (this file will be included by linker), for example:
 
 `ROM_HOLE = 0x0008F000;`
 
