@@ -27,11 +27,11 @@ To override any var including target specific vars set in `Makefile` set the var
 
 During build, all intermediate files are placed into build directory.
 
-All src\*.c files compile and then link into one file named `CALID.out` aligned at entry point. Entry point takes from corresponding `include\target\CALID.txt` file.
+All `src\*.c` files compile and then link into one file named `2Boost-CALID.out` aligned at entry point. Entry point takes from corresponding `include\target\CALID.txt` file.
 
 Then all unneeded strips and file converts to true binary named `CALID.bin` ready to patch.
 
-Original ROM file copies from `ROM` directory (can be changed by setting orig-rom) to build directory and renames to `CALID-patched.bin`.
+Original ROM file copies from `ROM` directory (can be changed by setting `orig-rom` variable) to build directory and renames to `CALID-patched.bin`.
 
 <u>By default, no patching is done</u> and this is indicated by word 'simulating' in command output:
 
@@ -47,6 +47,14 @@ copying 6780 bytes, from input offset 0 to 6780, to target offset 507904
 </pre>
 
 To patch ROM set `DOPATCH=-yes`.
+
+### Optimization (2Boost ver 3 and later)
+
+Optimization enabled on globally by adding `-O` flag in `CFLAGS` variable. This is done to optimize out unused static constants,
+but this has side effect of reordering variables and functions.
+To eliminate this, top level reorder disabled globally by adding `-fno-toplevel-reorder` compiler option to `CFLAGS` variable
+as only few CALIDs have unused static constants. CALID list that have unused static constatnts is contained in `TOP_LEVEL_REORDER_TARGET_LIST`
+Makefile variable. 
 
 ### Useful variables
 
