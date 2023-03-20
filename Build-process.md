@@ -27,7 +27,7 @@ To override any var including target specific vars set in `Makefile` set the var
 
 During build, all intermediate files are placed into build directory.
 
-All `src\*.c` files compile and then link into one file named `2Boost-CALID.out` aligned at entry point. Entry point takes from corresponding `include\target\CALID.txt` file.
+Symbols, variables and other settings specific to each Cal Id, contain in corresponding header file `include\target\*.h`. This header is included in every source file by `-include` GCC parameter at compile time (that's why unused static constants may appear). All `src\*.c` files compile and then link into one file named `2Boost-CALID.out` aligned at entry point. Entry point takes from corresponding `include\target\CALID.txt` file.
 
 Then all unneeded strips and file converts to true binary named `CALID.bin` ready to patch.
 
@@ -46,15 +46,17 @@ copying 6780 bytes, from input offset 0 to 6780, to target offset 507904
 [add -yes to really copy data.]
 </pre>
 
-To patch ROM set `DOPATCH=-yes`.
+To patch ROM set `DOPATCH=-yes`. Example:
+
+`make YOUR-CAL-ID DOPATCH=-yes`
 
 ### Optimization (2Boost ver 3 and later)
 
 Optimization enabled on globally by adding `-O` flag in `CFLAGS` variable. This is done to optimize out unused static constants,
 but this has side effect of reordering variables and functions.
 To eliminate this, top level reorder disabled globally by adding `-fno-toplevel-reorder` compiler option to `CFLAGS` variable
-as only few CALIDs have unused static constants. CALID list that have unused static constatnts is contained in `TOP_LEVEL_REORDER_TARGET_LIST`
-Makefile variable. 
+as only few CALIDs have unused static constants. CAL Ids list that have unused static constatnts is contained in `TOP_LEVEL_REORDER_TARGET_LIST`
+Makefile variable and is compiled with `-ftoplevel-reorder` compiler option.
 
 ### Useful variables
 
@@ -86,8 +88,18 @@ Path to ROM that will be copied to build dir and patched. If you whant to use RO
 
 User specified compiler flags. Empty by default. Useful to define symbols without modifying code. Example:
 
-`make A2WC420F USERCFLAGS=-DLUT_CHECK_OVERRUN`
+`make analyze CALID=A2WC420F USERCFLAGS=-DBUILD_TESTS`
 
 #### `WINDOWS`
 
-Indicates that this is Windows system or not. Equals 1 if Windows, all other values including empty if non-Windows (assuming  *nix). Autodetected, but can be overridden. This is useful for environments like Cygwin where OS can not be correctly detected.
+Indicates that this is Windows system or not. Equals `1` if Windows, all other values including empty if non-Windows (assuming  *nix). Autodetected, but can be overridden. This is useful for environments like Cygwin where OS can not be correctly detected.
+
+### Symbols that affect programm behavior
+
+#### `BUILD_TESTS`
+
+When `BUILD_TESTS` symbol is defined, tests are compiled. Define it if you want analyze your tests when running `make analyze` command:
+
+`make analyze CALID=YOUR-CAL-ID USERCFLAGS=-DBUILD_TESTS`
+
+If you run `make tests`, this symbol is defined automatically.
