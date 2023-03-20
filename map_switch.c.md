@@ -20,11 +20,11 @@ This function returns an 8-bit unsigned integer value representing whether the c
 
 ### `uint8 cruiseStateEnabled (void)`
 
-##### If `P_CRUISE_STATE_MASK_CRUISE_ENABLED` symbol is defined
+##### Later ROMs, `P_CRUISE_STATE_MASK_CRUISE_ENABLED` symbol is defined
 
 This function returns an 8-bit unsigned integer value representing whether the cruise state is enabled. It checks the value of the P_CRUISE_STATE_MASK_CRUISE_ENABLED constant and determines if the cruise control is active by performing a bitwise AND operation with the P_CRUISE_STATE constant. If the result is equal to P_CRUISE_STATE_MASK_CRUISE_ENABLED, the function returns 1, indicating that the cruise control is enabled. If the result is 0, the function returns 0, indicating that the cruise control is not enabled. If the result is neither P_CRUISE_STATE_MASK_CRUISE_ENABLED nor 0, the function returns 0.
 
-##### If `P_CRUISE_STATE_MASK_CRUISE_DISABLED` symbol is defined
+##### Earlier ROMs, `P_CRUISE_STATE_MASK_CRUISE_DISABLED` symbol is defined
 
 This function returns an 8-bit unsigned integer value representing whether the cruise state is enabled. It checks the value of the P_CRUISE_STATE_MASK_CRUISE_DISABLED constant and determines if the cruise control is disabled by performing a bitwise AND operation with the P_CRUISE_STATE constant. If the result is equal to P_CRUISE_STATE_MASK_CRUISE_DISABLED, the function returns 0, indicating that the cruise control is disabled. If the result is 0, the function returns 1, indicating that the cruise control is enabled. If the result is neither P_CRUISE_STATE_MASK_CRUISE_DISABLED nor 0, the function returns 0.
 
