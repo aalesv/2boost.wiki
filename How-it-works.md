@@ -1,7 +1,31 @@
-If enabled 2Boost mod intercepts boost calculation routine call.
+## Version 1
+
+When enabled 2Boost mod intercepts boost calculation routine call.
 
 Then cruise control mode state (on or off) is determined.
 
 Then original calculation routine is called for main boost table (if cruise control is off) or for alternate boost table (if cruise control is on).
 
 Finally, control returns to main program.
+
+## Version 2 and later
+
+When enabled 2Boost mod intercepts calculation routine call for some parameters:
+
+* Target Boost
+
+* Wastegate Initial and Maximum Duty Cycle
+
+* Primary Open Loop Fueling
+
+* Base Timing
+
+* Intake and Exhuast AVCS
+
+* Target Throttle Plate Position
+
+* Throttle Tip-in Enrichment
+
+* Mass Airflow (Version 3 and later only when Speed Density enabled)
+
+Then cruise control mode state (on or off) or Si-Drive mode (if equipped) is determined. Then corresponding map is selected - map 1 when cruise off, map 2 when cruise on; Intelligent/Sport/Sport Sharp map for the same name Si-Drive mode.
