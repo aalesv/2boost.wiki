@@ -1,6 +1,14 @@
 ### `uint8 globalMapSwitch(void)`
 
-This function returns an 8-bit unsigned integer value representing the current state of the global map switch. It first calls the `overtakeMapSwitch()` function to obtain the current state of the overtake map switch. If the return value is greater than zero, the function exits and returns this value. If the return value is zero, the function then determines the source of the global map switch by calling the `globalMapSwitchSource()` function. Depending on the source, the function sets the return value accordingly. Finally, the function sets the global map switch state in RAM and returns the calculated value. **This function is used as array index and can produce array overrun.**
+This function returns an 8-bit unsigned integer value representing the current state of the global map switch. It first calls the `overtakeMapSwitch()` function to obtain the current state of the overtake map switch. If the return value is greater than zero, the function exits and returns this value. If the return value is zero, the function then determines the source of the global map switch by calling the `globalMapSwitchSource()` function. Depending on the source, the function sets the return value accordingly:
+
+* If source equals `MAP_SWITCH_SOURCE_NONE`, return value sets to `0` (do not switch maps)
+
+* If source equals `MAP_SWITCH_SOURCE_CRUISE`, cruise on/off state used. Return value sets to `cruiseStateEnabled() + 1`
+
+* If source equals `MAP_SWITCH_SOURCE_SI_DRIVE`, Si-Drive switch state used. Return value sets to `siDriveState()`
+
+Finally, the function sets the global map switch state in RAM and returns the calculated value. **This function is used as array index and can produce array overrun.**
 
 ### `uint8 overtakeMapSwitch(void)`
 
