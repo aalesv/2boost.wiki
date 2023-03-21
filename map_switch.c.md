@@ -42,7 +42,7 @@ Finally, the function sets the global map switch state in RAM and returns the ca
 | **<= 25%** | 0 | 0 |
 | **> 25%** | 0 | LUT_OVERTAKE_MAP_COLUMN_NUMBER |
 
-This function returns an 8-bit unsigned integer value representing the current state of the overtake map switch. It determines the source of the overtake map switch by checking the value of the `CFG_OVERTAKE_BUTTON_SWITCH_SOURCE` constant. Depending on the source, the function may call the [`cruiseCancelPressed()`](./map_switch.c#uint8-cruisecancelpressedvoid) function to determine if the cruise cancel switch is pressed and the accelerator pedal value is above a certain threshold. If the conditions are met, the function returns a predefined column number. Otherwise, it returns zero.  **This function is used as array index and can produce array overrun.**
+This function returns an 8-bit unsigned integer value representing the current state of the overtake map switch. It determines the source of the overtake map switch by checking the value of the [`CFG_OVERTAKE_BUTTON_SWITCH_SOURCE`](./global_vars.c#volatile-const-uint8-cfg_overtake_button_switch_source) constant. Depending on the source, the function may call the [`cruiseCancelPressed()`](./map_switch.c#uint8-cruisecancelpressedvoid) function to determine if the cruise cancel switch is pressed and the accelerator pedal value is above a certain threshold. If the conditions are met, the function returns a predefined column number. Otherwise, it returns zero.  **This function is used as array index and can produce array overrun.**
 
 ### `uint8 cruiseCancelPressed(void)`
 
@@ -73,7 +73,7 @@ This function returns an 8-bit unsigned integer value representing the current s
 
 ### `uint8 globalMapSwitchSource (void)`
 
-This function returns `CFG_GLOBAL_MAP_SWITCH_SOURCE` constant representing how map switching is controlled. Currently Cruise Control switch and Si-Drive switch are supported.
+This function returns [`CFG_OVERTAKE_BUTTON_SWITCH_SOURCE`](./global_vars.c#volatile-const-uint8-cfg_overtake_button_switch_source) constant representing how map switching is controlled. Currently Cruise Control switch and Si-Drive switch are supported.
 
 <p align="right">
 <sub><sup><font size="1">This page was created with help of ChatGPT</font></sup></sub>
