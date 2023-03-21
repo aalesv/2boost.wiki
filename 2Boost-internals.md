@@ -1,6 +1,6 @@
 ## General information
 
-The code works as follows - it intercepts ROM table calculate functions, determines state of cruise or Si-Drive switches (CFG_GLOBAL_MAP_SWITCH_SOURCE variable controls what is used for map switching). Based on this state, it selects which 2Boost table to use instead of original table and then calls ROM table calc function.
+The code works as follows - it intercepts ROM table calculate functions, determines state of cruise or Si-Drive switches (`CFG_GLOBAL_MAP_SWITCH_SOURCE` variable controls what is used for map switching). Based on this state, it selects which 2Boost table to use instead of original table and then calls ROM table calc function.
 
 Airflow calculation routine is intercepted separately and substituted to Speed Density algorithm.
 
