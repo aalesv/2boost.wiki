@@ -27,3 +27,7 @@ This is a lookup function that takes in a two-dimensional array of integers, the
 #### `static inline uint8 sanitizeLutSecondIndex(uint8 index)`
 
 This is a helper function that takes in a uint8 index value and ensures that it does not exceed the maximum index value of the Lookup table. If the index value is greater than the maximum value `LUT_COLUMN_COUNT` defined at compile time, the function sets the index to 0 and returns the sanitized index value.
+
+<p align="right">
+<sub><sup><font size="1">This page was created with help of ChatGPT</font></sup></sub>
+</p>
