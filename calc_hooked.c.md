@@ -4,13 +4,21 @@ This file contains all 2Boost maps and map pointer structure (also called tables
 
 Maps, map pointer structures and Lookup tables entries are created by macros to minimize errors.
 
+#### `static const table_3d_uint_t * const LUT_3D_UINT[][LUT_COLUMN_COUNT]`
+
+Array of pointers. Populated at compile time by macros. `LUT_COLUMN_COUNT` is constant defined at compile time. Each row contains address of pointer structure to 3D table . Column 0 contains address of ROM pointer structure, column 1 contains address of 2Boost pointer structure for map 1, column 2 contains address of 2Boost pointer structure for map 2, and so on. The last column contains address of 2Boost pointer structure for Overtake map.
+
+#### `static const table_2d_uint_t * const LUT_2D_UINT[][LUT_COLUMN_COUNT]`
+
+Array of pointers. Populated at compile time by macros. `LUT_COLUMN_COUNT` is constant defined at compile time. Each row contains address of pointer structure to 2D table . Column 0 contains address of ROM pointer structure, column 1 contains address of 2Boost pointer structure for map 1, column 2 contains address of 2Boost pointer structure for map 2, and so on. The last column contains address of 2Boost pointer structure for Overtake map.
+
 #### `float calc_3d_uint_to_float_hooked(const float x, const float y, const table_3d_uint_t *tablePointer)`
 
-This function replaces the original 3D table calculation function. It takes in two float values representing the X and Y axis values, and a pointer to a structure that describes a 3D table with float number axises and 8-bit or 16-bit integer data. The function first performs a Lookup table lookup and returns the index of the table if it is found. If the table is found, the function obtains the current global map switch value, checks this value to prevent array overrun by calling `sanitizeLutSecondIndex`, and then sets the `tablePointer` to point to the correct table. Finally, the function calls the original 3D table calculation function and returns the calculated float Z axis value.
+This function replaces the ROM 3D table calculation function. It takes in two float values representing the X and Y axis values, and a pointer to a structure that describes a 3D table with float number axises and 8-bit or 16-bit integer data. The function first performs a Lookup table lookup by calling [`performLutLookup`](./calc_hooked.c#static-int-performlutlookupconst-int-lutlut_column_count-int-lutrowcount-int-elementtofind) which returns the index of the table if it is found. If the table is found, the function obtains the current global map switch value, checks this value to prevent array overrun by calling [`sanitizeLutSecondIndex`](./calc_hooked.c#static-inline-uint8-sanitizelutsecondindexuint8-index), and then sets the `tablePointer` to point to the correct table. Finally, the function calls the original 3D table calculation function and returns the calculated float Z axis value.
 
 #### `float calc_2d_uint_to_float_hooked(const float x, const table_2d_uint_t *tablePointer)`
 
-This function replaces the original 2D table calculation function. It takes in a float value representing the X axis value and a pointer to a structure that describes a 2D table with float number axis and 8-bit or 16-bit integer data. The function first performs a Lookup table lookup and returns the index of the table if it is found. If the table is found, the function obtains the current global map switch value, checks this value to prevent array overrun by calling `sanitizeLutSecondIndex`, and then sets the `tablePointer` to point to the correct table. Finally, the function calls the original 2D table calculation function and returns the calculated float Y axis value.
+This function replaces the ROM 2D table calculation function. It takes in a float value representing the X axis value and a pointer to a structure that describes a 2D table with float number axis and 8-bit or 16-bit integer data. The function first performs a Lookup table lookup by calling [`performLutLookup`](./calc_hooked.c#static-int-performlutlookupconst-int-lutlut_column_count-int-lutrowcount-int-elementtofind) which returns the index of the table if it is found. If the table is found, the function obtains the current global map switch value, checks this value to prevent array overrun by calling [`sanitizeLutSecondIndex`](./calc_hooked.c#static-inline-uint8-sanitizelutsecondindexuint8-index), and then sets the `tablePointer` to point to the correct table. Finally, the function calls the original 2D table calculation function and returns the calculated float Y axis value.
 
 #### `static int performLutLookup(const int LUT[][LUT_COLUMN_COUNT], int lutRowCount, int elementToFind)`
 
