@@ -84,6 +84,10 @@ Path to ROM that will be copied to build dir and patched. If you whant to use RO
 
 <u>Do not set `orig-rom` when building all targets.</u>
 
+#### `TOP_LEVEL_REORDER_TARGET_LIST`
+
+CAL Ids list that will be compiled with `-ftoplevel-reorder` compiler option.
+
 #### `USERCFLAGS`
 
 User specified compiler flags. Empty by default. Useful to define symbols without modifying code. Example:
