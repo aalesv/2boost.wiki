@@ -4,8 +4,6 @@ All functions related to map selection located here.
 
 ### `uint8 globalMapSwitch(void)`
 
-Returns map number.
-
 If `P_SI_DRVIE_STATE` symbol is undefined
 
 | Return value | Meaning |
@@ -69,6 +67,7 @@ This function returns an 8-bit unsigned integer value representing whether the c
 | 3 | SI_DRIVE_STATE_INTELLIGENT |
 | 8 | SI_DRIVE_STATE_SPORT_SHARP |
 | 16 | SI_DRIVE_STATE_INTELLIGENT |
+| Other | SI_DRIVE_STATE_NONE |
 
 This function returns an 8-bit unsigned integer value representing the current state of the Si-Drive switch. It checks the value of the `P_SI_DRVIE_STATE` constant and returns a predefined value depending on the state. If the value is `3` or `16`, the function returns `SI_DRIVE_STATE_INTELLIGENT`. If the value is `1`, the function returns `SI_DRIVE_STATE_SPORT`. If the value is `2` or `8`, the function returns `SI_DRIVE_STATE_SPORT_SHARP`. Otherwise, the function returns `SI_DRIVE_STATE_NONE`.  **This function is used as array index and can produce array overrun.**
 
