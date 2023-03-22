@@ -1,3 +1,30 @@
+## 2Boost flowchart
+
+```mermaid
+flowchart TB
+
+ ROMstart[ROM] --Calc 2D/3D table function call--> calc_hooked.c
+ ROMstart --> Calc_ROM_MAF[ROM Calculate mass airflow function]
+ Calc_ROM_MAF --> speed_density.c
+
+ subgraph 2Boost
+  %%direction TB
+  map_switch.c <--Get map number--> SelMap
+  subgraph calc_hooked.c
+   %%direction TB
+   LUT[Do table lookup] --> SelMap[Select map]
+   SelMap --> Calc[Calculate map value]
+  end
+  subgraph speed_density.c
+   %%direction TB
+   CalcMAF[Calculate mass airflow]
+  end
+ end
+
+ Calc --> ROMend[ROM]
+ CalcMAF --> ROMend[ROM]
+```
+
 ## General information
 
 The code works as follows - it intercepts ROM table calculate functions, determines state of cruise or Si-Drive switches ([`CFG_GLOBAL_MAP_SWITCH_SOURCE`](./global_vars.c#volatile-const-uint8-cfg_global_map_switch_source) variable controls what is used for map switching). Based on this state, it selects which 2Boost table to use instead of original table and then calls ROM table calc function.
