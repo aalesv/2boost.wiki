@@ -416,7 +416,7 @@ Test your defs.
 
 ### Test new ROM
 
-Build test ROM for your CAL ID with `make tests CALID='CALID'` command. Test subroutine is located after tables structures at the end of the patch. Debug vars are located after mod RAM variables. Run test subroutine and and test patched ROM with HEW simulator, simsh or whatever you prefer. Ensure that program calls 2Boost patch and successfully returns or else you'll brick your ECU.
+Build test ROM for your CAL ID with `make tests CALID='CALID' DOPATCH=-yes` command. Test subroutine is located after tables structures at the end of the patch. Debug vars are located after mod RAM variables. Run test subroutine and and test patched ROM with HEW simulator, simsh or whatever you prefer. Ensure that program calls 2Boost patch and successfully returns or else you'll brick your ECU.
 
 ### Update logger definitions
 
