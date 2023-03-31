@@ -1,6 +1,8 @@
-## Source files
+## Source and header files in alphabetic order
 
 [calc_hooked.c](./calc_hooked.c)
+
+[CALID.h](./CALID.h)
 
 [global_vars.c](./global_vars.c)
 
