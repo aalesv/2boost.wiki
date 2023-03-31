@@ -4,7 +4,7 @@ This file contains all symbols specific to particular CALID
 
 #### `CALID`
 
-This is CAL ID of ROM. Used in [`VERSION`](./global_vars.c#volatile-const-char-version) constant.
+This is CAL ID of ROM. Used in [`VERSION`](./global_vars.c#volatile-const-char-version) constant. Must be enclosed in quotes.
 
 #### `ORIG_CALC_3D_UINT_TO_FLOAT_FUNCTION_ADDRESS`
 
