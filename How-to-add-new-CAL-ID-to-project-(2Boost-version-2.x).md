@@ -186,7 +186,7 @@ Mod enable switch address is `0x00014024`, write it down - you'll need it later 
 
 Calc 3D function address is `0x000BE8F8`, define `ORIG_CALC_3D_FUNCTION_ADDRESS` symbol.
 
-Do the same for other tables - Initial WGDC, Max WGDC, Primary Open Loop table(s), Base Timing table(s), Intake AVCS table(s), Exhaust AVCS table(s) (if exist), Throttle Target Plate Position table(s) (only for non-Si-Drive ROMS because Si-Drive ROMs already have tables for Throttle Target Plate Position for each Si-Drive mode).
+Do the same for other tables - Initial WGDC, Max WGDC, Primary Open Loop table(s), Base Timing table(s), Intake AVCS table(s), Exhaust AVCS table(s) (if exist), Throttle Target Plate Position table(s) (only for non-Si-Drive ROMS because Si-Drive ROMs already have Requested Torque (Accelerator Pedal) tables for each Si-Drive mode, and throttle position can be set up with help of those tables).
 
 Now find address for cruise control on/off variable:
 
