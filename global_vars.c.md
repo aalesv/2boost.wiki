@@ -14,7 +14,6 @@ Map switch source option, an 8-bit unsigned integer. Can take values defined by 
 
 Mass airlow / Speed Density blending mode, an 8-bit unsigned integer. Can take values defined by `enum MAF_SD_BLENDING`, file `types.h`. Can be modified by tuner. Default value is MAF_SD_BLENDING_OFF, which means that blending is disabled. When enabled, blending coefficients are taken from `tblMafSdBlend` table, defined in `speed_density.c`. Has effect only when Speed Density enabled.
 
-//Overtake button source (disabled/cruise cancel button) option. Can be modified by tuner.
 ### volatile const uint8 CFG_OVERTAKE_BUTTON_SWITCH_SOURCE
 
 Overtake button source, an 8-bit unsigned integer. Can take values defined by `enum OVERTAKE_BUTTON_SOURCE` defined in file `types.h`. Can be modified by tuner. Default value is OVERTAKE_BUTTON_SOURCE_NONE, which means that Overtake Button is disabled.
