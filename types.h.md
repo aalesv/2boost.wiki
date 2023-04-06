@@ -1,8 +1,10 @@
 Contains all data types definitions used in 2Boost code except for `uint16` and `uint8` which are defined in `macros.h` as macros.
 
+### Macros
+
 #### generic_lut_t
 
-Macro used to type casting when calling [`performLutLookup`](./calc_hooked.c#static-int-performlutlookupconst-int-lutlut_column_count-int-lutrowcount-int-elementtofind) function. Its primary goal to eliminate compile time warning.
+Macro used to type casting when calling [`performLutLookup`](./calc_hooked.c#static-int-performlutlookupconst-int-lutlut_column_count-int-lutrowcount-int-elementtofind) function. Its primary goal is to eliminate compile time warning.
 
 ### Enums
 
