@@ -1,4 +1,4 @@
-Contains all data types definitions used in 2Boost code except for `uint16` and `uint8` which are defined in `macros.h` as macros.
+Contains all data types definitions used in 2Boost code except for [`uint16`](./macros.h#uint16) and [`uint8`](./macros.h#uint8) which are defined in [`macros.h`](./macros.h) as macros.
 
 ### Macros
 
