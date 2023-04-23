@@ -3,13 +3,19 @@
 ```mermaid
 flowchart TB
 
- ROMstart[ROM] --Calc 2D/3D table function call--> calc_hooked.c
+ ROMstart[ROM] --Calc 2D/3D table function call--> EntryPoint
  ROMstart --> Calc_ROM_MAF[ROM Calculate mass airflow function]
- Calc_ROM_MAF --> speed_density.c
+ Calc_ROM_MAF --> EntryPoint
 
  subgraph 2Boost
   %%direction TB
   map_switch.c <--Get map number--> SelMap
+  subgraph 2boost.c
+   %%direction TB
+   EntryPoint[EntryPoint]
+  end
+  2boost.c --> calc_hooked.c
+  2boost.c --> speed_density.c
   subgraph calc_hooked.c
    %%direction TB
    LUT[Do table lookup] --> SelMap[Select map]
