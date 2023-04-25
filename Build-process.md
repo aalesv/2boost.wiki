@@ -1,3 +1,5 @@
+Project moved to GCC 12.2 and Binutils 2.4.0 because GCC 4.7 that comes with GNUSH toolchain v13.01 sometimes produces incorrect code when a function is inlined. Support for GNUSH toolchain v13.01 will remain for some time but it is not recommended to use GNUSH toolchain v13.01.
+
 Project builds with `make` command. `make` ships with GNUSH tools but you can use GNU make that comes with your system.
 
 Type `make` or `make help` to see brief help:
