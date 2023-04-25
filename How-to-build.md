@@ -1,14 +1,12 @@
 ### Limitations
 
-Build process currently tested under Windows and under Debian on WSL2. If operating system is incorrectly detected (most likely it will happen when using Cygwin) set `WINDOWS` variable to 0 if environment is Unix-like and 1 for Windows-like environment. For example run `make YOUR_CAL_ID WINDOWS=0` when using Cygwin.
+Build process currently tested under Debian Linux running on Windows Subsystem for Linux (WSL) version 2 and under Windows. If operating system is incorrectly detected (most likely it will happen when using Cygwin) set `WINDOWS` variable to 0 if environment is Unix-like and 1 for Windows-like environment. For example run `make YOUR_CAL_ID WINDOWS=0` when using Cygwin.
 
 ### Install required software
 
-Install GNUSH toolchain https://llvm-gcc-renesas.com/
+Install [GCC 12.2](https://gcc.gnu.org/) (preferred) and [Binutils 2.4.0](https://www.gnu.org/software/binutils/) (preferred) or install [GNUSH toolchain](https://llvm-gcc-renesas.com/) (not recommended but supported).
 
-It may be tricky to install i386 toolchain rpm on x64 *nix, but it is possible
-
-If you have HEW (High-performance Embedded Workshop) by Renesas installed most likely toolchain is already installed
+If you have HEW (High-performance Embedded Workshop) by Renesas installed most likely GNUSH toolchain is already installed.
 
 Install Swiss File Knife https://sourceforge.net/projects/swissfileknife/
 
@@ -20,7 +18,7 @@ Get 2Boost sources
 
 Edit `Makefile`:
 
-* Edit `WINBIN` (if you are using Windows) variable or `NIXBIN` (if you are using *nix) variable so that it contains full path to GNUSH toolchain binaries folder
+* Edit `WINBIN` (if you are using Windows) variable or `NIXBIN` (if you are using *nix) variable so that it contains full path to toolchain binaries folder
 
 * Edit `SFK` variable so that it contains full path to `sfkx64.exe`
 
