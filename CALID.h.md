@@ -12,11 +12,11 @@ This is ROM's calculate 3D table function address.
 
 #### `ORIG_CALC_2D_FLOAT_TO_FLOAT_FUNCTION_ADDRESS`
 
-This is ROM's calculate 2D table (with float number axis and float data) function address. Usually the same as `ORIG_CALC_2D_UINT_TO_FLOAT_FUNCTION_ADDRESS`.
+This is ROM's calculate 2D table (with float number axis and float data) function address. Usually the same as [`ORIG_CALC_2D_UINT_TO_FLOAT_FUNCTION_ADDRESS`](./CALID.h#orig_calc_2d_uint_to_float_function_address).
 
 #### `ORIG_CALC_2D_UINT_TO_FLOAT_FUNCTION_ADDRESS`
 
-This is ROM's calculate 2D table (with float number axis and 8-bit or 16-bit integer data) function address. Usually the same as `ORIG_CALC_2D_FLOAT_TO_FLOAT_FUNCTION_ADDRESS`.
+This is ROM's calculate 2D table (with float number axis and 8-bit or 16-bit integer data) function address. Usually the same as [`ORIG_CALC_2D_FLOAT_TO_FLOAT_FUNCTION_ADDRESS`](./CALID.h#orig_calc_2d_float_to_float_function_address).
 
 #### `P_CRUISE_STATE_ADDRESS`
 
