@@ -64,7 +64,7 @@ Makefile variable and is compiled with `-ftoplevel-reorder` compiler option.
 
 #### `BIN`
 
-Path to GNUSH tools dir. Override it when path is incorrectly detected. Setting `WINDOWS` variable may also help.
+Path to GNU SH cross-compiler binary dir. Override it when path is incorrectly detected. Setting `WINDOWS` variable may also help.
 
 #### `CALID`
 
