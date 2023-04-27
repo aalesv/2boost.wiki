@@ -39,7 +39,7 @@ Since [`calc_2d_uint_to_float_hooked`](./calc_hooked.c#float-calc_2d_uint_to_flo
 
 Airflow calculation routine is intercepted separately and substituted to Speed Density algorithm.
 
-Address substitution is used to intercept ROM functions. It is done manually via ROM editor. Setting Boost Target Hack (and other '... Hacks' including Speed Density) to Enable changes calling address of ROM calc table function to address of hooked functions defined in [`calc_hooked.c`](./calc_hooked.c) file ([`speed_density.c`](./speed_density.c) in case of airflow function).
+Address substitution is used to intercept ROM functions. It is done manually via ROM editor. Setting Boost Target Hack (and other '... Hacks' including Speed Density) to Enable changes calling address of ROM calc table function to address of entry point functions defined in [`2boost.c`](./2boost.c) file.
 
 Lookup table is used to simplify the code.
 
