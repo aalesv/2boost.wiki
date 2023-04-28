@@ -76,19 +76,19 @@ Defines ROM tests global variables section. All tests variables that belong to t
 
 #### `UINT_0x0400`
 
-[`uint8`](./macros.h#uint8) alias. Used in [`CREATE_TABLE_2D_UINT`](./macros.hcreate_table_2d_uintnum-name-x_count-data_type-multiplier-offset) macro.
+[`uint8`](./macros.h#uint8) alias. Used in [`CREATE_TABLE_2D_UINT`](./macros.h#create_table_2d_uintnum-name-x_count-data_type-multiplier-offset) macro.
 
 #### `UINT_0x400`
 
-[`uint8`](./macros.h#uint8) alias. Used in [`CREATE_TABLE_2D_UINT`](./macros.hcreate_table_2d_uintnum-name-x_count-data_type-multiplier-offset) macro.
+[`uint8`](./macros.h#uint8) alias. Used in [`CREATE_TABLE_2D_UINT`](./macros.h#create_table_2d_uintnum-name-x_count-data_type-multiplier-offset) macro.
 
 #### `UINT_0x0800`
 
-[`uint16`](./macros.h#uint16) alias. Used in [`CREATE_TABLE_2D_UINT`](./macros.hcreate_table_2d_uintnum-name-x_count-data_type-multiplier-offset) macro.
+[`uint16`](./macros.h#uint16) alias. Used in [`CREATE_TABLE_2D_UINT`](./macros.h#create_table_2d_uintnum-name-x_count-data_type-multiplier-offset) macro.
 
 #### `UINT_0x800`
 
-[`uint16`](./macros.h#uint16) alias. Used in [`CREATE_TABLE_2D_UINT`](./macros.hcreate_table_2d_uintnum-name-x_count-data_type-multiplier-offset) macro.
+[`uint16`](./macros.h#uint16) alias. Used in [`CREATE_TABLE_2D_UINT`](./macros.h#create_table_2d_uintnum-name-x_count-data_type-multiplier-offset) macro.
 
 #### `uint8`
 
