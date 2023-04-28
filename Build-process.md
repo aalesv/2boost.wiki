@@ -104,6 +104,10 @@ User specified compiler flags. Empty by default. Useful to define symbols withou
 
 Indicates that this is Windows system or not. Equals `1` if Windows, all other values including empty if non-Windows (assuming  *nix). Autodetected, but can be overridden. This is useful for environments like Cygwin where OS can not be correctly detected.
 
+#### `WSL`
+
+Indicates that this is WSL (Windows Subsystem for Linux). Equals `1` if WSL, `0` otherwise. Autodetected, but can be overridden.
+
 ### Symbols that affect programm behavior
 
 #### `BUILD_TESTS`
