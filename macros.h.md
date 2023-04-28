@@ -92,8 +92,8 @@ Defines ROM tests global variables section. All tests variables that belong to t
 
 #### `uint8`
 
-Defines `uint8` type.
+Alias to `unsigned char`
 
 #### `uint16`
 
-Defines `uint16` type.
+Alias to `unsigned short`
