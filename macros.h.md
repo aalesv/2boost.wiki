@@ -32,43 +32,43 @@ Number of auto-generated tables for each hack section. Does not take into accoun
 
 #### `ROM_CODE`
 
-Defines ROM code section. All functions that belong to the regular code should use this section definition. The symbol is defined via [`LD_SECTION`](/macros.h/#ld_sectionsection-align) macro. Section name must correspond to name specified in linker script [`2boost.txt`](./2boost.txt).
+Defines ROM code section. All functions that belong to the regular code should use this section definition. The symbol is defined via [`LD_SECTION`](./macros.h#ld_sectionsection-align) macro. Section name must correspond to name specified in linker script [`2boost.txt`](./2boost.txt).
 
 #### `ROM_CONFIG`
 
-Defines ROM configuration constants section. All global constants that belong to the mod config and are tuner-editable (Map Switch Source, Engine Displacement etc.) should use this section definition. The symbol is defined via [`LD_SECTION`](/macros.h/#ld_sectionsection-align) macro. Section name must correspond to name specified in linker script [`2boost.txt`](./2boost.txt).
+Defines ROM configuration constants section. All global constants that belong to the mod config and are tuner-editable (Map Switch Source, Engine Displacement etc.) should use this section definition. The symbol is defined via [`LD_SECTION`](./macros.h#ld_sectionsection-align) macro. Section name must correspond to name specified in linker script [`2boost.txt`](./2boost.txt).
 
 #### `ROM_DATA`
 
-Defines ROM global variables section. All global variables that belong to the regular code should use this section definition. The symbol is defined via [`LD_SECTION`](/macros.h/#ld_sectionsection-align) macro. Section name must correspond to name specified in linker script [`2boost.txt`](./2boost.txt).
+Defines ROM global variables section. All global variables that belong to the regular code should use this section definition. The symbol is defined via [`LD_SECTION`](./macros.h#ld_sectionsection-align) macro. Section name must correspond to name specified in linker script [`2boost.txt`](./2boost.txt).
 
 #### `ROM_DATA_CONST`
 
-Defines ROM constants section. All global constants that belong to the regular code should use this section definition. The symbol is defined via [`LD_SECTION`](/macros.h/#ld_sectionsection-align) macro. Section name must correspond to name specified in linker script [`2boost.txt`](./2boost.txt).
+Defines ROM constants section. All global constants that belong to the regular code should use this section definition. The symbol is defined via [`LD_SECTION`](./macros.h#ld_sectionsection-align) macro. Section name must correspond to name specified in linker script [`2boost.txt`](./2boost.txt).
 
 #### `ROM_LUT`
 
-Defines ROM Lookup Table data section. All lookup tables should use this section definition. The symbol is defined via [`LD_SECTION`](/macros.h/#ld_sectionsection-align) macro. Section name must correspond to name specified in linker script [`2boost.txt`](./2boost.txt).
+Defines ROM Lookup Table data section. All lookup tables should use this section definition. The symbol is defined via [`LD_SECTION`](./macros.h#ld_sectionsection-align) macro. Section name must correspond to name specified in linker script [`2boost.txt`](./2boost.txt).
 
 #### `ROM_METADATA`
 
-Defines ROM metadata section. All constants that belong to the metadata (version string definition etc.) should use this section definition. The symbol is defined via [`LD_SECTION`](/macros.h/#ld_sectionsection-align) macro. Section name must correspond to name specified in linker script [`2boost.txt`](./2boost.txt).
+Defines ROM metadata section. All constants that belong to the metadata (version string definition etc.) should use this section definition. The symbol is defined via [`LD_SECTION`](./macros.h#ld_sectionsection-align) macro. Section name must correspond to name specified in linker script [`2boost.txt`](./2boost.txt).
 
 #### `ROM_TABLE_DATA`
 
-Defines ROM table data section. All tables (table X, Y axis and data arrays) should use this section definition. The symbol is defined via [`LD_SECTION`](/macros.h/#ld_sectionsection-align) macro. Section name must correspond to name specified in linker script [`2boost.txt`](./2boost.txt).
+Defines ROM table data section. All tables (table X, Y axis and data arrays) should use this section definition. The symbol is defined via [`LD_SECTION`](./macros.h#ld_sectionsection-align) macro. Section name must correspond to name specified in linker script [`2boost.txt`](./2boost.txt).
 
 #### `ROM_TABLE_PTR`
 
-Defines ROM table pointers section. All table pointer structures should use this section definition. The symbol is defined via [`LD_SECTION`](/macros.h/#ld_sectionsection-align) macro. Section name must correspond to name specified in linker script [`2boost.txt`](./2boost.txt).
+Defines ROM table pointers section. All table pointer structures should use this section definition. The symbol is defined via [`LD_SECTION`](./macros.h#ld_sectionsection-align) macro. Section name must correspond to name specified in linker script [`2boost.txt`](./2boost.txt).
 
 #### `ROM_TESTS_CODE`
 
-Defines ROM tests code section. All functions that belong to the tests code should use this section definition. The symbol is defined via [`LD_SECTION`](/macros.h/#ld_sectionsection-align) macro. Section name must correspond to name specified in linker script [`2boost.txt`](./2boost.txt).
+Defines ROM tests code section. All functions that belong to the tests code should use this section definition. The symbol is defined via [`LD_SECTION`](./macros.h#ld_sectionsection-align) macro. Section name must correspond to name specified in linker script [`2boost.txt`](./2boost.txt).
 
 #### `ROM_TESTS_DATA`
 
-Defines ROM tests global variables section. All tests variables that belong to the tests code should use this section definition. The symbol is defined via [`LD_SECTION`](/macros.h/#ld_sectionsection-align) macro. Section name must correspond to name specified in linker script [`2boost.txt`](./2boost.txt).
+Defines ROM tests global variables section. All tests variables that belong to the tests code should use this section definition. The symbol is defined via [`LD_SECTION`](./macros.h#ld_sectionsection-align) macro. Section name must correspond to name specified in linker script [`2boost.txt`](./2boost.txt).
 
 #### `UINT_0x04000000`
 
