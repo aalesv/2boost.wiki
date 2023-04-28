@@ -104,26 +104,38 @@ Alias to `unsigned short`
 
 Array size macro.
 
+#### `CREATE_TABLE_2D_UINT(NUM, NAME, X_COUNT, DATA_TYPE, MULTIPLIER, OFFSET)`
+
+Macro that creates `NUM` table pointer structures (with tables) of type [`table_2d_uint_t`](./types.h#table_2d_uint_t) named `NAME1`, `NAME2` and so on. `NUM` can be `1`, `2` or `3`. Possible values for `DATA_TYPE` are described in type def [`table_2d_uint_t](./types.h#table_2d_uint_t)`, field `data_type`.
+
+#### `CREATE_TABLE_2D_UINT_1(NAME, X_COUNT, DATA_TYPE, MULTIPLIER, OFFSET)`
+
+Internal macro, do not use it. Macro that creates table pointer structure (with tables) of type [`table_2d_uint_t`](./types.h#table_2d_uint_t) named `NAME`.
+
+#### `CREATE_TABLE_3D_UINT(NUM, NAME, X_COUNT, Y_COUNT, DATA_TYPE, MULTIPLIER, OFFSET)`
+
+Macro that creates `NUM` table pointer structures (with tables) of type [`table_3d_uint_t`](./types.h#table_3d_uint_t) named `NAME1`, `NAME2` and so on. `NUM` can be `1`, `2` or `3`. Possible values for `DATA_TYPE`are described in type def [`table_3d_uint_t](./types.h#table_3d_uint_t)`, field `data_type`.
+
+#### `CREATE_TABLE_3D_UINT_1(NAME, X_COUNT, Y_COUNT, DATA_TYPE, MULTIPLIER, OFFSET)`
+
+Internal macro, do not use it. Macro that creates table pointer structure (with tables) of type [`table_3d_uint_t`](./types.h#table_3d_uint_t) named `NAME`.
+
 #### `LD_SECTION(SECTION, ALIGN)`
 
 Function attribute that defines linker section named `SECTION` aligned at `ALIGN`.
 
+#### `CREATE_LUT_ENTRY(NUM, TYPE, ORIG, REPL, EXTRA)`
+
+Macro that creates Lookup table entry.
+
+| Argument | Description |
+|---|---|
+| NUM | Number of tables. Must be equal to [`NUMBER_OF_REGULAR_TABLES`](./macros.h#number_of_regular_tables). |
+| TYPE | Type of table. Possible values are described in type defs [`table_2d_uint_t`](./types.h#table_2d_uint_t) and [`table_3d_uint_t`](./types.h#table_3d_uint_t), field `data_type` |
+| ORIG | Address of original ROM's table |
+| REPL | Name of 2Boost tables created by [`CREATE_TABLE_2D_UINT`](./macros.h#create_table_2d_uintnum-name-x_count-data_type-multiplier-offset) or [`CREATE_TABLE_3D_UINT`](./macros.h#create_table_3d_uintnum-name-x_count-y_count-data_type-multiplier-offset) macros.<br> Will expand to `REPL1`, `REPL2` and so on depending of `NUM` argument |
+| EXTRA | Name of extra (currently it is Overtake) table |
+
 #### `OPTIMIZE(LEVEL)`
 
 Function attribute that defines optimization level.
-
-#### `CREATE_TABLE_2D_UINT(NUM, NAME, X_COUNT, DATA_TYPE, MULTIPLIER, OFFSET)`
-
-Macro that creates `NUM` table pointer structures (with tables) of type [`table_2d_uint_t`](./types.h#table_2d_uint_t) named `NAME1`, `NAME2` and so on. `NUM` can be `1`, `2` or `3`.
-
-#### `CREATE_TABLE_2D_UINT_1(NAME, X_COUNT, DATA_TYPE, MULTIPLIER, OFFSET)`
-
-Macro that creates table pointer structure (with tables) of type [`table_2d_uint_t`](./types.h#table_2d_uint_t) named `NAME`.
-
-#### `CREATE_TABLE_3D_UINT(NUM, NAME, X_COUNT, Y_COUNT, DATA_TYPE, MULTIPLIER, OFFSET)`
-
-Macro that creates `NUM` table pointer structures (with tables) of type [`table_3d_uint_t`](./types.h#table_3d_uint_t) named `NAME1`, `NAME2` and so on. `NUM` can be `1`, `2` or `3`.
-
-#### `CREATE_TABLE_3D_UINT_1(NAME, X_COUNT, Y_COUNT, DATA_TYPE, MULTIPLIER, OFFSET)`
-
-Macro that creates table pointer structure (with tables) of type [`table_3d_uint_t`](./types.h#table_3d_uint_t) named `NAME`.
