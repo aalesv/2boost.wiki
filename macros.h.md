@@ -6,25 +6,13 @@ Contains all symbols and macros definitions used in 2Boost code except for [`gen
 
 Function attribute, which requires that the function will always be inlined.
 
-#### `COUNT_OF(x)`
-
-Array size macro.
-
-#### `LD_SECTION(SECTION, ALIGN)`
-
-Function attribute, that defines linker section named `SECTION` aligned at `ALIGN`.
-
 #### `LUT_COLUMN_COUNT`
 
-Count of Lookup Table columns. Equals to `NUMBER_OF_REGULAR_TABLES + 1 + number of extra tables` (because the column count starts from 0).
+Count of Lookup Table columns. Equals to [`NUMBER_OF_REGULAR_TABLES`](./macros.h#number_of_regular_tables) `+ 1 + number of extra tables` (because the column count starts from 0).
 
 #### `LUT_OVERTAKE_MAP_COLUMN_NUMBER`
 
-The Overtake map column number. It's last column.
-
-#### OPTIMIZE(LEVEL)
-
-Function attribute, that defines optimization level.
+The Overtake map column number. It's last column. It's the extra table.
 
 #### `NUMBER_OF_REGULAR_TABLES`
 
@@ -72,35 +60,35 @@ Defines ROM tests global variables section. All tests variables that belong to t
 
 #### `UINT_0x04000000`
 
-`uint8` alias. Used in `CREATE_TABLE_3D_UINT` macros.
+[`uint8`](./macros.h#uint8) alias. Used in [`CREATE_TABLE_3D_UINT`](./macros.h#create_table_3d_uintnum-name-x_count-y_count-data_type-multiplier-offset) macro.
 
 #### `UINT_0x4000000`
 
-`uint8` alias. Used in `CREATE_TABLE_3D_UINT` macros.
+[`uint8`](./macros.h#uint8) alias. Used in [`CREATE_TABLE_3D_UINT`](./macros.h#create_table_3d_uintnum-name-x_count-y_count-data_type-multiplier-offset) macro.
 
 #### `UINT_0x08000000`
 
-`uint16` alias. Used in `CREATE_TABLE_3D_UINT` macros.
+[`uint16`](./macros.h#uint16) alias. Used in [`CREATE_TABLE_3D_UINT`](./macros.h#create_table_3d_uintnum-name-x_count-y_count-data_type-multiplier-offset) macro.
 
 #### `UINT_0x8000000`
 
-`uint16` alias. Used in `CREATE_TABLE_3D_UINT` macros.
+[`uint16`](./macros.h#uint16) alias. Used in [`CREATE_TABLE_3D_UINT`](./macros.h#create_table_3d_uintnum-name-x_count-y_count-data_type-multiplier-offset) macro.
 
 #### `UINT_0x0400`
 
-`uint8` alias. Used in `CREATE_TABLE_2D_UINT` macros.
+[`uint8`](./macros.h#uint8) alias. Used in [`CREATE_TABLE_2D_UINT`](./macros.hcreate_table_2d_uintnum-name-x_count-data_type-multiplier-offset) macro.
 
 #### `UINT_0x400`
 
-`uint8` alias. Used in `CREATE_TABLE_2D_UINT` macros.
+[`uint8`](./macros.h#uint8) alias. Used in [`CREATE_TABLE_2D_UINT`](./macros.hcreate_table_2d_uintnum-name-x_count-data_type-multiplier-offset) macro.
 
 #### `UINT_0x0800`
 
-`uint16` alias. Used in `CREATE_TABLE_2D_UINT` macros.
+[`uint16`](./macros.h#uint16) alias. Used in [`CREATE_TABLE_2D_UINT`](./macros.hcreate_table_2d_uintnum-name-x_count-data_type-multiplier-offset) macro.
 
 #### `UINT_0x800`
 
-`uint16` alias. Used in `CREATE_TABLE_2D_UINT` macros.
+[`uint16`](./macros.h#uint16) alias. Used in [`CREATE_TABLE_2D_UINT`](./macros.hcreate_table_2d_uintnum-name-x_count-data_type-multiplier-offset) macro.
 
 #### `uint8`
 
@@ -109,3 +97,33 @@ Alias to `unsigned char`
 #### `uint16`
 
 Alias to `unsigned short`
+
+### Macros
+
+#### `COUNT_OF(x)`
+
+Array size macro.
+
+#### `LD_SECTION(SECTION, ALIGN)`
+
+Function attribute that defines linker section named `SECTION` aligned at `ALIGN`.
+
+#### `OPTIMIZE(LEVEL)`
+
+Function attribute that defines optimization level.
+
+#### `CREATE_TABLE_2D_UINT(NUM, NAME, X_COUNT, DATA_TYPE, MULTIPLIER, OFFSET)`
+
+Macro that creates `NUM` table pointer structures (with tables) of type [`table_2d_uint_t`](./types.h#table_2d_uint_t) named `NAME1`, `NAME2` and so on. `NUM` can be `1`, `2` or `3`.
+
+#### `CREATE_TABLE_2D_UINT_1(NAME, X_COUNT, DATA_TYPE, MULTIPLIER, OFFSET)`
+
+Macro that creates table pointer structure (with tables) of type [`table_2d_uint_t`](./types.h#table_2d_uint_t) named `NAME`.
+
+#### `CREATE_TABLE_3D_UINT(NUM, NAME, X_COUNT, Y_COUNT, DATA_TYPE, MULTIPLIER, OFFSET)`
+
+Macro that creates `NUM` table pointer structures (with tables) of type [`table_3d_uint_t`](./types.h#table_3d_uint_t) named `NAME1`, `NAME2` and so on. `NUM` can be `1`, `2` or `3`.
+
+#### `CREATE_TABLE_3D_UINT_1(NAME, X_COUNT, Y_COUNT, DATA_TYPE, MULTIPLIER, OFFSET)`
+
+Macro that creates table pointer structure (with tables) of type [`table_3d_uint_t`](./types.h#table_3d_uint_t) named `NAME`.
