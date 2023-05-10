@@ -29,7 +29,7 @@ To override any var including target specific vars set in `Makefile` set the var
 
 During build, all intermediate files are placed into build directory.
 
-Symbols, variables and other settings specific to each Cal Id, contain in corresponding header file `include\target\*.h`. This header is included in every source file by `-include` GCC parameter at compile time (that's why unused static constants may appear). All `src\*.c` files compile and then link into one file named `2Boost-CALID.out` aligned at entry point. Entry point takes from corresponding `include\target\CALID.txt` file.
+Symbols, variables and other settings specific to each Cal Id, contain in corresponding header file `include\target\*.h`. This header is included in every source file by `-include` GCC parameter at compile time (that's why unused static variables may appear). All `src\*.c` files compile and then link into one file named `2Boost-CALID.out` aligned at entry point. Entry point takes from corresponding `include\target\CALID.txt` file.
 
 Then all unneeded strips and file converts to true binary named `CALID.bin` ready to patch.
 
@@ -54,7 +54,7 @@ To patch ROM set `DOPATCH=-yes`. Example:
 
 ### Optimization (2Boost ver 3 and later)
 
-Optimization enabled on globally by adding `-O` flag in `CFLAGS` variable. This is done to optimize out unused static constants,
+Optimization enabled on globally by adding `-O` flag in `CFLAGS` variable. This is done to optimize out unused static variables,
 but this has side effect of reordering variables and functions.
 To eliminate this, top level reorder disabled globally by adding `-fno-toplevel-reorder` compiler option to `CFLAGS` variable
 as only few CALIDs have unused static constants. CAL Ids list that have unused static constants is contained in `TOP_LEVEL_REORDER_TARGET_LIST`
