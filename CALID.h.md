@@ -66,7 +66,7 @@ Target Boost table Y elements count.
 
 #### `TABLE_TARGET_BOOST_DATA_TYPE`
 
-Target Boost table data type. Usually `0x8000000` which means `unit16`.
+Target Boost table data type. Usually `0x8000000` which means [`uint16`](./macros.h#uint16).
 
 #### `TABLE_TARGET_BOOST_MULTIPLIER`
 
