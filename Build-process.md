@@ -57,7 +57,7 @@ To patch ROM set `DOPATCH=-yes`. Example:
 Optimization enabled on globally by adding `-O` flag in `CFLAGS` variable. This is done to optimize out unused static variables,
 but this has side effect of reordering variables and functions.
 To eliminate this, top level reorder disabled globally by adding `-fno-toplevel-reorder` compiler option to `CFLAGS` variable
-as only few CALIDs have unused static constants. CAL Ids list that have unused static constants is contained in `TOP_LEVEL_REORDER_TARGET_LIST`
+as only few CALIDs have unused static variables. CAL Ids list that have unused static variables is contained in `TOP_LEVEL_REORDER_TARGET_LIST`
 Makefile variable and is compiled with `-ftoplevel-reorder` compiler option.
 
 ### Useful variables
