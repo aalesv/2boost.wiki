@@ -8,15 +8,15 @@ Version string. Has format `2Boost CALID 0000.00.00"`. `CALID` is taken from tar
 
 #### `volatile const uint8 CFG_GLOBAL_MAP_SWITCH_SOURCE`
 
-Map switch source option, an 8-bit unsigned integer. Can take values defined by [`enum MAP_SWITCH_SOURCE`](./types.h#map_switch_source) defined in file [`types.h`](./types.h). Can be modified by tuner. Default value is `MAP_SWITCH_SOURCE_NONE`, which means that map switching is disabled.
+Map switch source option, an 8-bit unsigned integer. Can take values defined by [`enum MAP_SWITCH_SOURCE`](./types.h#map_switch_source). Can be modified by tuner. Default value is `MAP_SWITCH_SOURCE_NONE`, which means that map switching is disabled.
 
 #### `volatile const uint8 CFG_MAF_SD_BLENDING`
 
-Mass airlow / Speed Density blending mode, an 8-bit unsigned integer. Can take values defined by [`enum MAF_SD_BLENDING`](./types.h#maf_sd_blending), file [`types.h`](./types.h). Can be modified by tuner. Default value is `MAF_SD_BLENDING_OFF`, which means that blending is disabled. When enabled, blending coefficients are taken from `tblMafSdBlend` table, defined in [`speed_density.c`](./speed_density.c). Has effect only when Speed Density enabled.
+Mass airlow / Speed Density blending mode, an 8-bit unsigned integer. Can take values defined by [`enum MAF_SD_BLENDING`](./types.h#maf_sd_blending). Can be modified by tuner. Default value is `MAF_SD_BLENDING_OFF`, which means that blending is disabled. When enabled, blending coefficients are taken from `tblMafSdBlend` table, defined in [`speed_density.c`](./speed_density.c). Has effect only when Speed Density enabled.
 
 #### `volatile const uint8 CFG_OVERTAKE_BUTTON_SWITCH_SOURCE`
 
-Overtake button source, an 8-bit unsigned integer. Can take values defined by [`enum OVERTAKE_BUTTON_SOURCE`](./types.h#overtake_button_source) defined in file [`types.h`](./types.h). Can be modified by tuner. Default value is `OVERTAKE_BUTTON_SOURCE_NONE`, which means that Overtake Button is disabled.
+Overtake button source, an 8-bit unsigned integer. Can take values defined by [`enum OVERTAKE_BUTTON_SOURCE`](./types.h#overtake_button_source). Can be modified by tuner. Default value is `OVERTAKE_BUTTON_SOURCE_NONE`, which means that Overtake Button is disabled.
 
 #### `volatile const float CFG_ENGINE_DISPLACEMENT`
 
@@ -28,7 +28,7 @@ Minimum accelerator pedal value to activate Overtake mode, precents, a float num
 
 #### `ram_variables_t *RAM_VARIABLES`
 
-2Boost RAM variables. Pointer to `ram_variables_t` structure defined in file [`types.h`](./types.h). Placed in RAM at `RAM_HOLE` address.
+2Boost RAM variables. Pointer to [`ram_variables_t`](./types.h#ram_variables_t) structure. Placed in RAM at `RAM_HOLE` address.
 
 #### `calc_3d_uint_to_float_t calc_3d_uint_to_float`
 
