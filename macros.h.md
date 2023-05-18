@@ -6,6 +6,10 @@ Contains all symbols and macros definitions used in 2Boost code except for [`gen
 
 Function attribute, which requires that the function will always be inlined.
 
+#### `GNUC_MIN_ACTUAL_VERSION`
+
+Old GCC has bugs and thus needs some workarounds. This is major version of GCC that don't need such workarounds.
+
 #### `LUT_COLUMN_COUNT`
 
 Count of Lookup Table columns. Equals to [`NUMBER_OF_REGULAR_TABLES`](./macros.h#number_of_regular_tables) `+ 1 + number of extra tables` (because the column count starts from 0).
@@ -100,6 +104,24 @@ Alias to `unsigned short`
 
 ### Macros
 
+#### `BIT_MASK_IS_SET(VALUE, BITMASK)`
+
+Macro for checking if bitmask is set. Returns 1 if set, 0 otherwise. `VALUE` and `BITMASK` are converted to integers inside macro.
+Equivalent to `((VALUE & BITMASK) == BITMASK)`. Use when `BITMASK` is `0x40` or longer.
+
+<details>
+<summary>Detailed explanation</summary>
+
+GCC optimization for SH2E CPUs (SH7055 and SH7058) is still not good. In case of bitmask checking GCC may produce code that uses dynamic shift
+assembler instruction instead of `cmp` or `tst`. SH2E CPUs do not support dynamic shifts, and GCC insert library call of dynamic shift routine.
+This is not acceptable. So it has to compile for the SH4 CPU. But GCC version 4 that comes with GNUSH Toolchain V13.01 produce code that uses `shad` dynamic shift instruction even for SH4 CPU! And SH2E does not have `shad` instruction, so it will brick an ECU.
+
+The macro forces compiler to use `cmp` or `tst` assembler instructions and is well optimized by the compiler. Use it when bitmask is long.
+
+The issue with GCC is partially eliminated for SH4 CPU only in later versions. Bitmask check code when compiled for SH2/SH2E CPUs still translates to dynamic shift and library call. That's why it still has to compile for the SH4 CPU. And it is neccesary to do tests under SH2E emulator.
+
+</details>
+
 #### `COUNT_OF(x)`
 
 Array size macro.
@@ -115,6 +137,10 @@ Macro that creates Lookup table entry.
 | ORIG | Address of original ROM's table |
 | REPL | Name of 2Boost tables created by [`CREATE_TABLE_2D_UINT`](./macros.h#create_table_2d_uintnum-name-x_count-data_type-multiplier-offset) or [`CREATE_TABLE_3D_UINT`](./macros.h#create_table_3d_uintnum-name-x_count-y_count-data_type-multiplier-offset) macros.<br> Will expand to `REPL1`, `REPL2` and so on depending of `NUM` argument |
 | EXTRA | Name of extra (currently it is Overtake) table |
+
+#### `CREATE_LUT_ENTRY_EXTRA_ONLY(NUM, TYPE, ORIG, EXTRA)`
+
+Macro that creates Lookup table entry. It works similar to [`CREATE_LUT_ENTRY`](./macros.h/#create_lut_entrynum-type-orig-repl-extra), but `ORIG` address is used instead addresses of all `REPL` tables.
 
 #### `CREATE_TABLE_2D_UINT(NUM, NAME, X_COUNT, DATA_TYPE, MULTIPLIER, OFFSET)`
 
