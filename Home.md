@@ -17,3 +17,5 @@ Latest 2Boost version supports map sets for Targtet Boost, Initial and Max WGDC,
 [How to tune](./How-to-tune)
 
 [How to add new CAL ID to project](./How-to-add-new-CAL-ID-to-project)
+
+[2Boost internals](./2Boost-internals)
