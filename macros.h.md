@@ -20,7 +20,7 @@ The Overtake map column number. It's last column. It's the extra table.
 
 #### `NUMBER_OF_REGULAR_TABLES`
 
-Number of auto-generated tables for each hack section. Does not take into account extra tables (currently it is Overtake table). Defaults to 2 on non Si-Drive cars (map 1 and map 2) and 3 on Si-Drive cars (Intelligent map, Sport map and Sport Sharp map). Depends on [`P_SI_DRVIE_STATE`](./CALID.h#p_si_drvie_state) symbol which is defined in [`CALID.h`](./CALID.h`).
+Number of auto-generated tables for each hack section. Does not take into account extra tables (currently it is Overtake table). Defaults to 2 on non Si-Drive cars (map 1 and map 2) and 3 on Si-Drive cars (Intelligent map, Sport map and Sport Sharp map). Depends on [`P_SI_DRVIE_STATE`](./CALID.h#p_si_drvie_state) symbol which is defined in [`CALID.h`](./CALID.h).
 
 #### `ROM_CODE`
 
