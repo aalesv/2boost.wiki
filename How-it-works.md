@@ -22,9 +22,11 @@ When enabled 2Boost mod intercepts calculation routine call for some parameters:
 
 * Intake and Exhuast AVCS
 
+* Requested Torque (Accelerator Pedal) (Version 3 and later)
+
 * Target Throttle Plate Position
 
-* Throttle Tip-in Enrichment
+* Throttle Tip-in Enrichment (Version 3 and later)
 
 * Mass Airflow (Version 3 and later only when Speed Density enabled)
 
