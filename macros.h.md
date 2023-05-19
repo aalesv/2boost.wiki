@@ -38,6 +38,18 @@ Defines ROM global variables section. All global variables that belong to the re
 
 Defines ROM constants section. All global constants that belong to the regular code should use this section definition. The symbol is defined via [`LD_SECTION`](./macros.h#ld_sectionsection-align) macro. Section name must correspond to name specified in linker script [`2boost.txt`](./2boost.txt).
 
+#### `ROM_ENTRY_POINT_CALC_2D`
+
+Defines ROM entry point section. All functions that intercept ROM calculate 2D tables routines should use this section definition. The symbol is defined via [`LD_SECTION`](./macros.h#ld_sectionsection-align) macro. Section name must correspond to name specified in linker script [`2boost.txt`](./2boost.txt).
+
+#### `ROM_ENTRY_POINT_CALC_3D`
+
+Defines ROM entry point section. All functions that intercept ROM calculate 3D tables routines should use this section definition. The symbol is defined via [`LD_SECTION`](./macros.h#ld_sectionsection-align) macro. Section name must correspond to name specified in linker script [`2boost.txt`](./2boost.txt).
+
+#### `ROM_ENTRY_POINT_SPEED_DENSITY`
+
+Defines ROM entry point section. All functions that intercept ROM air flow calculation routines should use this section definition. The symbol is defined via [`LD_SECTION`](./macros.h#ld_sectionsection-align) macro. Section name must correspond to name specified in linker script [`2boost.txt`](./2boost.txt).
+
 #### `ROM_LUT`
 
 Defines ROM Lookup Table data section. All lookup tables should use this section definition. The symbol is defined via [`LD_SECTION`](./macros.h#ld_sectionsection-align) macro. Section name must correspond to name specified in linker script [`2boost.txt`](./2boost.txt).
