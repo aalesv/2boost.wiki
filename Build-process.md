@@ -62,10 +62,6 @@ Makefile variable and is compiled with `-ftoplevel-reorder` compiler option.
 
 ### Useful variables
 
-#### `BIN`
-
-Path to GNU SH cross-compiler binary dir. Override it when path is incorrectly detected. Setting `WINDOWS` variable may also help.
-
 #### `CALID`
 
 What CAL ID to build. Needed only when you build `analyze` and `tests` targets. Example:
@@ -89,6 +85,10 @@ Path to ROM that will be copied to build dir and patched. If you whant to use RO
 #### `SFK`
 
 Path to [Swiss File Knife](https://sourceforge.net/projects/swissfileknife/) binary.
+
+#### `ROOT`
+
+Path to GNU SH toolchain root. Override it when path is incorrectly detected. Setting `WINDOWS` variable may also help.
 
 #### `TOP_LEVEL_REORDER_TARGET_LIST`
 
