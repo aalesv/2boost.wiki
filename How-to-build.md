@@ -18,7 +18,7 @@ Get 2Boost sources
 
 Edit `Makefile`:
 
-* Edit `WINROOT` (if you are using Windows) variable or `NIXROOT` (if you are using *nix) variable so that it contains full path to toolchain root folder. You can also set these variables in command line, for example `make all NIXBIN=/usr/local/sh-toolchain/bin`
+* Edit `WINROOT` (if you are using Windows) variable or `NIXROOT` (if you are using *nix) variable so that it contains full path to toolchain root folder. You can also set these variables in command line, for example `make all NIXROOT=/usr/local/sh-toolchain`
 
 * Edit `SFK` variable so that it contains full path to `sfkx64.exe`
 
