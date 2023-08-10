@@ -8,6 +8,10 @@ There are two major types of ROMs for SH7055/SH7058 based ECUs that differs sign
 
 Disassemble ROM. Then mark up ROM, for example with XmlToIdc.exe
 
+[Creating header file for earlier ROM](./How-to-add-new-CAL-ID-to-project-(2Boost-version-3.x)#creating-header-file-for-earlier-rom)
+
+[Creating header file for later ROM](./How-to-add-new-CAL-ID-to-project-(2Boost-version-3.x)#creating-header-file-for-later-rom)
+
 ### Creating header file for earlier ROM
 
 Create `include\target\YOUR-CALID.h`
@@ -48,9 +52,9 @@ Mod enable switch address is `0x00017F8C`, write it down - you'll need it later 
 
 Calc 3D function address is `0x00002150`, define `ORIG_CALC_3D_FUNCTION_ADDRESS` symbol.
 
-Do the same for other 3D tables (and hacks) - Initial WGDC, Max WGDC, Primary Open Loop table(s), Base Timing table(s), Intake AVCS table(s), Exhaust AVCS table(s), Throttle Target Plate Position table(s), Requested Torque (Accelerator Pedal) table(s).
+Do the same for other 3D tables (and hacks) - Initial WGDC, Max WGDC, Primary Open Loop table(s), Base Timing table(s), Intake AVCS table(s), Throttle Target Plate Position table(s), Requested Torque (Accelerator Pedal) table(s).
 
-Do the same for 2D tables (and hacks) - Throttle Tip-in Enrichment table(s). Find and define `ORIG_CALC_2D_FLOAT_TO_FLOAT_FUNCTION_ADDRESS` symbol in header file.
+Do the same for 2D tables (and hacks) - Throttle Tip-in Enrichment table(s). Find calc 2d function address and define `ORIG_CALC_2D_FLOAT_TO_FLOAT_FUNCTION_ADDRESS` symbol in header file.
 
 Now find address for `Enable Speed Density` switch:
 
@@ -275,6 +279,50 @@ Calc 3D function address is `0x000BE8F8`, define `ORIG_CALC_3D_FUNCTION_ADDRESS`
 
 Do the same for other tables - Initial WGDC, Max WGDC, Primary Open Loop table(s), Base Timing table(s), Intake AVCS table(s), Exhaust AVCS table(s) (if exist), Throttle Target Plate Position table(s) (only for non-Si-Drive ROMS because Si-Drive ROMs already have Requested Torque (Accelerator Pedal) tables for each Si-Drive mode, and throttle position can be set up with help of those tables).
 
+Do the same for 2D tables (and hacks) - Throttle Tip-in Enrichment table(s). Find calc 2d function address and define `ORIG_CALC_2D_FLOAT_TO_FLOAT_FUNCTION_ADDRESS` symbol in header file.
+
+Now find address for `Enable Speed Density` switch:
+
+* Go to `Table_MAF_Sensor_Scaling` address, define `ORIG_TABLE_MAF_ADDRESS` symbol in header file.
+
+* Jump to xref to `Table_MAF_Sensor_Scaling` address, you should see something like that:
+
+<pre>
+ROM:0000498C                 sts.l   pr, @-r15
+ROM:0000498E                 mov.l   #word_FFFF4042, r4
+ROM:00004990                 mova    h'49E0, r0
+ROM:00004992                 mov.w   @r4, r4
+ROM:00004994                 fmov.s  @r0, fr2
+ROM:00004996                 extu.w  r4, r4
+ROM:00004998                 mov.l   #sub_BE844, r3                    <-- Calc 2D table function address
+ROM:0000499A                 lds     r4, fpul
+ROM:0000499C                 mov.l   #Table_MAF_Sensor_Scaling, r4
+ROM:0000499E                 float   fpul, fr3
+ROM:000049A0                 fmov    fr3, fr4
+ROM:000049A2                 jsr     @r3 ; sub_BE844                   <-- Calc 2D function call
+ROM:000049A4                 fmul    fr2, fr4
+ROM:000049A6                 mov.l   #dword_FFFF40B4, r2
+ROM:000049A8                 lds.l   @r15+, pr
+ROM:000049AA                 rts
+ROM:000049AC                 fmov.s  fr0, @r2
+</pre>
+
+* Go to line `mov.l   #sub_????, r3` and then jump to data xref from. You should see something like this:
+
+<pre>
+ROM:000049E8 off_49E8:       .data.l sub_BE844       ; DATA XREF: sub_498C+C
+</pre>
+
+`Enable Speed Density` switch address is `0x000049E8`, write it down - you'll need it later for making XML definitions file.
+
+Find addressess for manifold pressure, engine speed and intake air temperature variables. They are located at SSM routines `P7`, `P8` and `P11` respectively. Define `P_MANIFOLD_PRESSURE_ADDRESS`, `P_ENGINE_SPEED_ADDRESS` and `P_IAT_ADDRESS` symbols in header file.
+
+Find throttle angle change variable address and define `P_THROTTLE_ANGLE_CHANGE_ADDRESS` symbol in header file. It's located in throttle tip-in calculation routine.
+
+To enable Speed Density define `SPEED_DENSITY` symbol:
+
+`#define SPEED_DENSITY`
+
 Now find address for cruise control on/off variable:
 
 * Go to `SsmGet_Switches_63_64_65_66_67_132_68_133` function address. You should see something like this:
@@ -445,11 +493,68 @@ ROM:00053510                 mov.b   @r2, r0
 
 Si-Drive switch address is `0xFFFF611E`, define `P_SI_DRVIE_STATE_ADDRESS` symbol.
 
+Now find the address for cruise cancel button state:
+
+* Go to `SsmGet_Switches_148_149_x_150_151_152_153_154` function address. You should see something like this:
+
+<pre>
+ROM:00053384 SsmGet_Switches_148_149_x_150_151_152_153_154:
+ROM:00053384                 mov.l   r9, @-r15
+ROM:00053386                 mov.l   r12, @-r15
+ROM:00053388                 mov.l   r13, @-r15
+ROM:0005338A                 mov.l   r14, @-r15
+ROM:0005338C                 add     #byte_FFFFFFFC, r15
+ROM:0005338E                 mov.l   #byte_FFFF5FE8, r6
+ROM:00053390                 mov.b   @r6, r0
+ROM:00053392                 mov.l   #word_FFFF5FEA, r5
+ROM:00053394                 mov.b   @r5, r5
+ROM:00053396                 mov.l   #byte_FFFF9BFE, r4
+ROM:00053398                 mov.b   @r4, r4
+ROM:0005339A                 mov.l   #byte_FFFF621E, r1   <-- Address of the Cruise Cancel button state
+ROM:0005339C                 mov.b   @r1, r13             <-- Put the value of the Cruise Cancel button state to r13
+ROM:0005339E                 mov.l   #byte_FFFF888A, r1
+ROM:000533A0                 mov.b   @r1, r1
+ROM:000533A2                 mov.l   #byte_FFFF88C3, r7
+ROM:000533A4                 mov.b   @r7, r7
+ROM:000533A6                 mov.l   #byte_FFFF621F, r9
+
+...
+
+ROM:00053404
+ROM:00053404 loc_53404:
+ROM:00053404                 mov.b   r0, @r15
+ROM:00053406                 extu.b  r13, r0              <-- Value of the Cruise Cancel button state
+ROM:00053408                 cmp/eq  #1, r0
+ROM:0005340A                 mov.b   @r15, r0
+ROM:0005340C                 bf/s    loc_53412
+ROM:0005340E                 and     #h'FE, r0            <-- Zero bit manipulation, S154 - the Cruise Cancel button state
+ROM:00053410                 or      #1, r0
+ROM:00053412
+ROM:00053412 loc_53412:
+ROM:00053412                 mov.b   r0, @r15
+ROM:00053414                 mov.b   @r15, r2
+ROM:00053416                 extu.b  r2, r0
+ROM:00053418                 add     #4, r15
+ROM:0005341A                 mov.l   @r15+, r14
+ROM:0005341C                 mov.l   @r15+, r13
+ROM:0005341E                 mov.l   @r15+, r12
+ROM:00053420                 rts
+ROM:00053422                 mov.l   @r15+, r9
+</pre>
+
+So, the address for cruise cancel button flag in this example is `0xFFFF621E`. Define `P_CRUISE_CANCEL_SWITCH_ADDRESS` symbol in header file.
+
+Define `P_CRUISE_CANCEL_SWITCH_MASK` symbol:
+
+`#define P_CRUISE_CANCEL_SWITCH_MASK (1)`
+
+Find address for accelerator pedal angle variable. It's located at SSM routine `P30`. Define `P_ACCELERATOR_PEDAL_ANGLE_ADDRESS` symbol in header file.
+
 Now you need to define `ROM_HOLE` symbol for ROM hole address (unused space in ROM) and `RAM_HOLE` symbol for RAM hole address (unused space in RAM). You need to examine disassembled ROM and find ROM and RAM regions without xrefs to them. Keep in mind that 2Boost mod takes several Kbytes.
 
 Put RAM_HOLE definition in CALID.h file, for example:
 
-`#define RAM_HOLE (0xFFFF611E)`
+`#define RAM_HOLE (0xFFFFA900)`
 
 Put ROM_HOLE definition in `include\target\CALID.txt` (this file will be included by linker), for example:
 
