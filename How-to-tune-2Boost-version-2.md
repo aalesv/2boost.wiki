@@ -78,4 +78,4 @@ When `Disabled` selected, 2Boost maps not used. When `Cruise On/Off` selected, 2
 
 `Target Throttle Plate Position Hack` table is responsible for enabling / disabling 2Boost throttle hack.
 
-`Target Throttle Plate Position` tables control intake AVCS in different modes as described above. Tune them same way as you tune `Target Throttle Plate Position` tables.
+`Target Throttle Plate Position` tables control target throttle plate posiotion in different modes as described above. Tune them same way as you tune `Target Throttle Plate Position` tables.
