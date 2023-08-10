@@ -19,3 +19,12 @@ When Check Engine light comes up cruise is disabled and only main table set is u
 You can switch table sets at any time by selecting different Si-Drive mode. Each Si-Drive mode has its own table set.
 
 You cannot switch to another table set with Check Engine and blinking Cruise indicator.
+
+#### Overtake button
+
+* Overtake button is available in ver 3 and later. By default it is Cruise Cancel button.
+* Select map as stated above
+* Press and hold Overtake button.
+* Press the accelerator pedal by more than configured level. By default it is 25%.
+* While Overtake button is pressed and accelerator pedal is over the minimum level, Overtake maps set is activated.
+* To return to prevoius mode, release Overtake button.
