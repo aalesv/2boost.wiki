@@ -116,24 +116,6 @@ Alias to `unsigned short`
 
 ### Macros
 
-#### `BIT_MASK_IS_SET(VALUE, BITMASK)`
-
-Macro for checking if bitmask is set. Returns 1 if set, 0 otherwise. `VALUE` and `BITMASK` are converted to integers inside macro.
-Equivalent to `((VALUE & BITMASK) == BITMASK)`. Use when `BITMASK` is `0x40` or longer.
-
-<details>
-<summary>Detailed explanation</summary>
-
-GCC optimization for SH2E CPUs (SH7055 and SH7058) is still not good. In case of bitmask checking GCC may produce code that uses dynamic shift
-assembler instruction instead of `cmp` or `tst`. SH2E CPUs do not support dynamic shifts, and GCC insert library call of dynamic shift routine.
-This is not acceptable. So it has to compile for the SH4 CPU. But GCC version 4 that comes with GNUSH Toolchain V13.01 produce code that uses `shad` dynamic shift instruction even for SH4 CPU! And SH2E does not have `shad` instruction, so it will brick an ECU.
-
-The macro forces compiler to use `cmp` or `tst` assembler instructions and is well optimized by the compiler. Use it when bitmask is long.
-
-The issue with GCC is partially eliminated for SH4 CPU only in later versions. Bitmask check code when compiled for SH2/SH2E CPUs still translates to dynamic shift and library call. That's why it still has to compile for the SH4 CPU. And it is neccesary to do tests under SH2E emulator.
-
-</details>
-
 #### `COUNT_OF(x)`
 
 Array size macro.
