@@ -140,7 +140,7 @@ Pointer to cruise cancel button state RAM variable.
 
 #### `P_CRUISE_CANCEL_SWITCH_MASK`
 
-Bit mask for cruise cancel button. Usually `1`.
+Bit mask for cruise cancel button. Usually `0x40` for most of earlier ROMs and `1` for later ROMs.
 
 #### `P_ACCELERATOR_PEDAL_ANGLE_ADDRESS`
 
