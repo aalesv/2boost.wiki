@@ -440,6 +440,8 @@ ROM:0005398E                 mov.l   #unk_FFFF6209, r2      <-- Cruise button fl
 ROM:00053990                 mov.b   @r2, r14
 </pre>
 
+Write down Brake flag address, you'll need it later.
+
 Take a look at address marked with star - `0xFFFF6210`. Usually cruise on/off flag locates two bytes further, in this example at `0xFFFF6212`.
 
 There is also a usual way to find cruise on/off flag address. Address `0xFFFF6209` is an address for cruise buttons flag - it contains information if cruise button is pressed or not. Jump to this address. Then jump to the first xref to this address. Go to the start of the subroutine. Jump to the first xref to this subroutine. You should see something like this:
@@ -642,6 +644,81 @@ Define `P_CRUISE_CANCEL_SWITCH_MASK` symbol:
 
 Find address for accelerator pedal angle variable. It's located at SSM routine `P30`. Define `P_ACCELERATOR_PEDAL_ANGLE_ADDRESS` symbol in header file.
 
+Define `P_BRAKE_PEDAL_SWITCH_ADDRESS` with address of brake switch you found earlier.
+
+Later ROMs set 1 when brake pedal is pressed and 0 when brake pedal is released so use this definition:
+
+`#define P_BRAKE_PEDAL_SWITCH_MASK 1`
+
+Find adresses for CEL flash hacks. Go to `0xFFFFF754` address. This is CPU I/O port address. Then go to last xref to this address. You should see something like this:
+
+<pre>
+ROM:0007A9F8 sub_7A9F8:                            ; CODE XREF: pCelTrigger_Outer+A
+ROM:0007A9F8
+ROM:0007A9F8 var_C           = -h'C
+ROM:0007A9F8
+ROM:0007A9F8                 mov.l   r14, @-r15
+ROM:0007A9FA                 sts.l   pr, @-r15
+ROM:0007A9FC                 add     #byte_FFFFFFF8, r15
+ROM:0007A9FE                 mov.l   #unk_FFFF9996, r6       <-- CEL flash status variable
+ROM:0007AA00                 mov.b   @r6, r0
+ROM:0007AA02                 mov.w   #PEDR_W, r14            <b><u><-- You jumped here</u></b>
+ROM:0007AA04                 cmp/eq  #1, r0
+ROM:0007AA06                 bf      loc_7AA24
+</pre>
+
+This is CEL trigger routine.
+
+Define `P_CEL_LIGHT_STATUS_OEM_ADDRESS` with address of CEL flash status variable.
+
+Go to xref from CEL flash status variable. Write down that address you jumped at, you'll need it later to make definitions to define `storageaddress` of `CEL Flash Hack #2`.
+
+Return back to CEL trigger routine and go to its start. Then go to xref to this routine. You shoukd see something like:
+
+<pre>
+ROM:0007A7AA sub_7A7AA:                              ; CODE XREF: ROM:0004245A
+ROM:0007A7AA                                         ; DATA XREF: ROM:00042458
+ROM:0007A7AA                 sts.l   pr, @-r15
+ROM:0007A7AC                 bsr     sub_7A7D0
+ROM:0007A7AE                 nop
+ROM:0007A7B0                 bsr     sub_7A8B0
+ROM:0007A7B2                 nop
+ROM:0007A7B4                 bsr     sub_7A9F8            <b><u><-- You jumped here</u></b>
+ROM:0007A7B6                 nop
+ROM:0007A7B8                 mov.l   #byte_FFFF9994, r5
+ROM:0007A7BA                 mov.w   @r5, r2
+ROM:0007A7BC                 extu.w  r2, r6
+ROM:0007A7BE
+ROM:0007A7BE loc_7A7BE:                              ; DATA XREF: ROM:0007A76A
+ROM:0007A7BE                 cmp/pl  r6
+ROM:0007A7C0                 bf      loc_7A7C8
+ROM:0007A7C2                 mov.w   @r5, r2
+ROM:0007A7C4                 add     #byte_FFFFFFFF, r2
+ROM:0007A7C6                 mov.w   r2, @r5
+ROM:0007A7C8
+ROM:0007A7C8 loc_7A7C8:                              ; CODE XREF: pCelTrigger_Outer+16
+ROM:0007A7C8                 mov.b   @(3,r5), r0
+ROM:0007A7CA                 lds.l   @r15+, pr
+ROM:0007A7CC                 rts
+ROM:0007A7CE                 mov.b   r0, @(4,r5)
+</pre>
+
+Go to start of routine. Define `ORIG_CEL_TRIGGER_OUTER_FUNCTION_ADDRESS` symbol. Then again go to xref to. You should see something like:
+
+<pre>
+ROM:00042452                 mov.l   #sub_5D698, r2
+ROM:00042454                 jsr     @r2 ; sub_5D698
+ROM:00042456                 nop
+ROM:00042458                 mov.l   #sub_7A7AA, r2
+ROM:0004245A                 jsr     @r2 ; sub_7A7AA            <b><u><-- You jumped here</u></b>
+ROM:0004245C                 nop
+ROM:0004245E                 mov.l   #sub_7BA70, r2
+ROM:00042460                 jsr     @r2 ; sub_7BA70
+ROM:00042462                 nop
+</pre>
+
+Go one string up and go to xref from. Write down that address you jumped at, you'll need it later to define `storageaddress` of `CEL Flash Hack #1`.
+
 Now you need to define `ROM_HOLE` symbol for ROM hole address (unused space in ROM) and `RAM_HOLE` symbol for RAM hole address (unused space in RAM). You need to examine disassembled ROM and find ROM and RAM regions without xrefs to them. Keep in mind that 2Boost mod takes several Kbytes.
 
 Put RAM_HOLE definition in CALID.h file, for example:
@@ -684,11 +761,13 @@ Then create definitions for your CAL ID.
 
 * Add `Map Switch Input` table. Get `storageaddress` from build script output.
 
-* Add `Boost Target Hack` table definition. Set `storageaddress` tag to mod enable switch address you wrote down in the "Creating header file" step. Set `data` for enable state equal to ROM Hole address. Set `data` for disable state equal to calc 3D function address.
+* Add `Boost Target Hack` table definition. Set `storageaddress` tag to mod enable switch address you wrote down in the "Creating header file" step. Set `data` for enable state equal to address of entry point (it prints during mod build process). Set `data` for disable state equal to calc 3D function address.
 
 * Add tables named "Target Boost map 1" and "Target Boost map 2" if you have 512Kb ROM and "Target Boost map 1 " and "Target Boost map 2 " (with space at end) if you have 1Mb non-Si-Drive ROM and "Target Boost map SI-DRIVE Intelligent", "Target Boost map SI-DRIVE Sport" and "Target Boost map SI-DRIVE Sport Sharp" if your ROM supports Si-Drive. Use addresses from build script output. Specify correct table size.
 
-* Do the same with the rest of the tables.
+* Do the same with the rest of the tables. Set correct entry points for different types of hack - 2D, 3D, Mass Airflow and CEL Flash.
+
+* `CEL Flash Hack #2` substitutes variable, so do like you do with subroutines, but with the variable address.
 
 Test your defs.
 
