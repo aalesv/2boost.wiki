@@ -4,7 +4,7 @@ All functions related to CEL flashing located here.
 
 ### `void celTrigger_hooked(void)`
 
-This function replaces the original CEL flash outer function in order to implement a flash hack. The function first checks if the vehicle is in overtake mode or if the FBKC conditions are met, and if so, it sets the initial parameters for flashing. Then, the function calls the main CEL flash function `celFlash`, which is responsible for CEL status setting. Finally, the original CEL flash function is called to perform the actual flashing.
+This function replaces the original CEL flash outer function in order to implement a flash hack. The function first checks if the vehicle is in overtake mode or if the FBKC conditions are met, and if so, it sets the initial parameters for flashing. Then, the function calls the main CEL flash function [`celFlash`](./cel_flash.c#void-celflashvoid), which is responsible for CEL status setting. Finally, the original CEL flash function is called to perform the actual flashing.
 
 ### `void startFlash(uint8 celFlashOnCount, uint8 celFlashOffCount, uint8 celFlashCyclesCount)`
 
