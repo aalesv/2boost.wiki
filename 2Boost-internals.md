@@ -5,17 +5,20 @@ flowchart TB
 
  ROMstart[ROM] --Calc 2D/3D table function call--> EntryPoint
  ROMstart --> Calc_ROM_MAF[ROM Calculate mass airflow function]
+ ROMstart --> CEL_Trigger[CEL trigger function]
  Calc_ROM_MAF --> EntryPoint
+ CEL_Trigger --> EntryPoint
 
  subgraph 2Boost
   %%direction TB
   map_switch.c <--Get map number--> SelMap
   subgraph 2boost.c
    %%direction TB
-   EntryPoint[EntryPoint]
+   EntryPoint[Entry points]
   end
   2boost.c --> calc_hooked.c
   2boost.c --> speed_density.c
+  2boost.c --> cel_flash.c
   subgraph calc_hooked.c
    %%direction TB
    LUT[Do table lookup] --> SelMap[Select map]
@@ -25,10 +28,16 @@ flowchart TB
    %%direction TB
    CalcMAF[Calculate mass airflow]
   end
+  subgraph cel_flash.c
+   %%direction TB
+   cel_flash[CEL Flash]
+  end
+
  end
 
  Calc --> ROMend[ROM]
- CalcMAF --> ROMend[ROM]
+ CalcMAF --> ROMend
+ cel_flash --> ROMend
 ```
 
 ## General information
