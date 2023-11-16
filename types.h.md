@@ -8,14 +8,23 @@ Macro used to type casting when calling [`getPointerFromLut`](./calc_hooked.c#st
 
 ### Enums
 
+#### `CEL_FLASH`
+
+Describes if CEL Flash is globally enabled or disabled.
+
+| Name | Descripton|
+|---|---|
+| CEL_FLASH_DISABLED | CEL flash disabled |
+| CEL_FLASH_ENABLED | CEL flash enbled |
+
 #### `MAF_SD_BLENDING`
 
 Describes whether the values of the mass airflow calculated by MAF sensor and Speed Density are blended or not.
 
 | Name | Descripton|
 |---|---|
-| MAF_SD_BLENDING_OFF | Blending is disabled.<br>Airflow calculated by SD is used.
-| MAF_SD_BLENDING_ON | MAF/SD blending enabled.<br>Air flow is calcutaled by formula<br>`airFlowFromSD=MAF*(1-Blend_Value) + SD*Blend_Value`
+| MAF_SD_BLENDING_OFF | Blending is disabled.<br>Airflow calculated by SD is used. |
+| MAF_SD_BLENDING_ON | MAF/SD blending enabled.<br>Air flow is calcutaled by formula<br>`airFlowFromSD=MAF*(1-Blend_Value) + SD*Blend_Value` |
 
 
 #### `MAP_SWITCH_SOURCE`
@@ -47,7 +56,6 @@ Si-Drive state - none (in case of Si-Drive error), Intelligent, Sport, Sport Sha
 | SI_DRIVE_STATE_INTELLIGENT | Si-Drive Intelligent |
 | SI_DRIVE_STATE_SPORT | Si-Drive Sport |
 | SI_DRIVE_STATE_SPORT_SHARP | Si-Drive Sport Sharp |
-
 
 ### Structs
 
@@ -103,9 +111,18 @@ Struct that defines RAM variables.
 | [`uint8`](./macros.h#uint8) `globalMapSwitch` | What map to use |
 | [`uint8`](./macros.h#uint8) `mapSelected` | Actually selected map number |
 | [`uint8`](./macros.h#uint8) `mafSdBlendMode` | MAF/SD blending mode |
+| [`uint8`](./macros.h#uint8) `celLightIsOn` | Current dashboard CEL light status<br>Substitutes ROM CEL light status if `CEL Flash Hack #2` is enabled |
 | `float airFlowFromMaf` | Mass airflow from MAF sensor - only if Speed Density enabled |
 | `float volumetricEfficiency` | Volumetric efficiency table value - only if Speed Density enabled |
 | `float volumetricEfficiencyTipIn` | Volumetric efficiency  tip-in table value - only if Speed Density enabled |
 | `float mafSdBlendValue` | MAF/SD blending table value - only if Speed Density enabled |
 | `float airFlowFromSdNotBlended` | SD calculated mass airflow without blending |
 | `float airFlowFromSD` | Final SD calculated mass airflow with all corrections applied |
+| [`uint8`](./macros.h#uint8) `OvertakeMode` | Overtake mode state |
+| [`uint8`](./macros.h#uint8) `celFlashEnabled` | CEL flash enabled/disabled flag - do it needs to flash now |
+| [`uint8`](./macros.h#uint8) `celLightSavedOemState` | ROM CEL saved state |
+| int celFlashCounter | Counter variable |
+| int celFlashOnCount | How long keep CEL light on |
+| int celFlashOffCount | How long keep CEL light off |
+| int celFlashCyclesCounter | Counter variable for number of on-off cycles |
+
