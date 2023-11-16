@@ -6,6 +6,8 @@
 
 [CALID.h](./CALID.h)
 
+[cel_flash.c](./cel_flash.c)
+
 [global_vars.c](./global_vars.c)
 
 [macros.h](./macros.h)
