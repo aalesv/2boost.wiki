@@ -596,7 +596,7 @@ Then create definitions for your CAL ID.
 
 * Add tables named "Target Boost map 1" and "Target Boost map 2" if you have 512Kb ROM and "Target Boost map 1 " and "Target Boost map 2 " (with space at end) if you have 1Mb non-Si-Drive ROM and "Target Boost map SI-DRIVE Intelligent", "Target Boost map SI-DRIVE Sport" and "Target Boost map SI-DRIVE Sport Sharp" if your ROM supports Si-Drive. Use addresses from build script output. Specify correct table size.
 
-* Do the same with the rest of the tables.
+* Do the same with the rest of the tables. Set correct entry points for different types of hack - 2D, 3D, Mass Airflow.
 
 Test your defs.
 
