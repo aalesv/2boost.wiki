@@ -20,7 +20,7 @@ You can switch table sets at any time by selecting different Si-Drive mode. Each
 
 You cannot switch to another table set with Check Engine and blinking Cruise indicator.
 
-#### Overtake button
+#### Overtake button, 2Boost version 3.x
 
 * Overtake button is available in ver 3 and later. By default it is Cruise Cancel button.
 * Select map as stated above
@@ -28,3 +28,14 @@ You cannot switch to another table set with Check Engine and blinking Cruise ind
 * Press the accelerator pedal by more than configured level. By default it is 25%.
 * While Overtake button is pressed and accelerator pedal is over the minimum level, Overtake maps set is activated.
 * To return to prevoius mode, release Overtake button.
+
+#### Overtake button, 2Boost version 4.x
+
+* Overtake button is available in ver 3 and later. By default it is Cruise Cancel button.
+* Select map as stated above
+* Press and hold Overtake button.
+* Press the accelerator pedal by more than configured level. By default it is 25%.
+* In Press-and-Hold mode while Overtake button is pressed and accelerator pedal is over the minimum level, Overtake maps set is activated.
+* In Press-and-Release mode when Overtake button is pressed and accelerator pedal is over the minimum level, Overtake maps set is activated and remains active even if Overtake button and accelerator pedal are released.
+* CEL is rapidly flashing while Overtake mode is active.
+* To return to prevoius mode, release Overtake button or accelerator pedal (Press-and-Hold mode) or press brake pedal (Press-and-Release mode).
