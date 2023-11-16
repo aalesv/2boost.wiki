@@ -26,6 +26,42 @@ Engine displacement, a float number. Default value is `2.457` liters
 
 Minimum accelerator pedal value to activate Overtake mode, precents, a float number. Default value is `25%`
 
+#### `volatile const uint8 CFG_CEL_FLASH_ENABLED`
+
+Global CEL flash enable flag. Can take values defined by [`enum CEL_FLASH`](./types.h#cel_flash). Default value is `CEL_FLASH_DISABLED`, which means that CEL flashing is disabled.
+
+#### `volatile const uint8 CFG_CEL_FLASH_OVERTAKE_ON`
+
+How long CEL flash must stay on when in Overtake mode.
+
+#### `volatile const uint8 CFG_CEL_FLASH_OVERTAKE_OFF`
+
+How long CEL flash must stay off when in Overtake mode.
+
+#### `volatile const uint8 CFG_CEL_FLASH_OVERTAKE_CYCLES`
+
+How much on-off cycles CEL should blink when in Overtake mode. It should be as low as posible to CEL stopped flashing quickly when Overtake mode is over.
+
+#### `volatile const uint8 CFG_CEL_FLASH_FBKC_ON`
+
+How long CEL flash must stay on when knock is detected.
+
+#### `volatile const uint8 CFG_CEL_FLASH_FBKC_OFF`
+
+How long CEL flash must stay off when knock is detected.
+
+#### `volatile const uint8 CFG_CEL_FLASH_FBKC_CYCLES`
+
+How much on-off cycles CEL should blink when knock is detected.
+
+#### `volatile const float CFG_CEL_FLASH_FBKC_LIMIT`
+
+Flash when Feedback Knock Correction is lower than this value and load is higher than `CFG_CEL_FLASH_FBKC_LOAD_LIMIT`.
+
+#### `volatile const float CFG_CEL_FLASH_FBKC_LOAD_LIMIT`
+
+Flash when Feedback Knock Correction is lower than `CFG_CEL_FLASH_FBKC_LIMIT` value and load is higher than this value.
+
 #### `ram_variables_t *RAM_VARIABLES`
 
 2Boost RAM variables. Pointer to [`ram_variables_t`](./types.h#ram_variables_t) structure. Placed in RAM at `RAM_HOLE` address.
@@ -42,4 +78,6 @@ ROM function for calculating the value of a 2D table of type [`table_2d_uint_t`]
 
 ROM function for calculating the value of a 2D table of type [`table_2d_noconv_t`](./types.h#table_2d_noconv_t). Returns float.
 
+#### `void_fn_ptr celTrigger`
 
+ROM CEL trigger outer function.
