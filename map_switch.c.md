@@ -4,7 +4,7 @@ All functions related to map selection located here.
 
 ### `uint8 globalMapSwitch(void)`
 
-If `P_SI_DRVIE_STATE` symbol is undefined
+If [`P_SI_DRVIE_STATE`](./CALID.h#p_cruise_state) symbol is undefined
 
 | Return value | Meaning |
 |---|---|
@@ -13,7 +13,7 @@ If `P_SI_DRVIE_STATE` symbol is undefined
 | 2 | 2Boost map 2 |
 | 3 | 2Boost Overtake map |
 
-If `P_SI_DRVIE_STATE` symbol is defined
+If [`P_SI_DRVIE_STATE`](./CALID.h#p_cruise_state) symbol is defined
 
 | Return value | Meaning |
 |---|---|
@@ -25,11 +25,11 @@ If `P_SI_DRVIE_STATE` symbol is defined
 
 This function returns an 8-bit unsigned integer value representing the current state of the global map switch. It first calls the [`overtakeMapSwitch()`](./map_switch.c#uint8-overtakemapswitchvoid) function to obtain the current state of the overtake map switch. If the return value is greater than zero, the function exits and returns this value. If the return value is zero, the function then determines the source of the global map switch by calling the [`globalMapSwitchSource()`](./map_switch.c#uint8-globalmapswitchsource-void) function. Depending on the source, the function sets the return value accordingly:
 
-* If source equals `MAP_SWITCH_SOURCE_NONE`, return value sets to `0` (do not switch maps)
+* If source equals [`MAP_SWITCH_SOURCE_NONE`](./types.h#map_switch_source), return value sets to `0` (do not switch maps)
 
-* If source equals `MAP_SWITCH_SOURCE_CRUISE`, cruise on/off state used. Return value sets to [`cruiseStateEnabled() + 1`](./map_switch.c#uint8-cruisestateenabled-void)
+* If source equals [`MAP_SWITCH_SOURCE_CRUISE`](./types.h#map_switch_source), cruise on/off state used. Return value sets to [`cruiseStateEnabled() + 1`](./map_switch.c#uint8-cruisestateenabled-void)
 
-* If source equals `MAP_SWITCH_SOURCE_SI_DRIVE`, Si-Drive switch state used. Return value sets to [`siDriveState()`](./map_switch.c#uint8-sidrivestate-void)
+* If source equals [`MAP_SWITCH_SOURCE_SI_DRIVE`](./types.h#map_switch_source), Si-Drive switch state used. Return value sets to [`siDriveState()`](./map_switch.c#uint8-sidrivestate-void)
 
 * In any other case it is considered as misconfiguration and return value sets to `0` (do not switch maps)
 
@@ -54,21 +54,21 @@ This function returns an 8-bit unsigned integer value representing the current s
 
 ### `uint8 cruiseCancelPressed(void)`
 
-This function returns an 8-bit unsigned integer value representing whether the cruise cancel switch is pressed. It checks the value of the `P_CRUISE_CANCEL_SWITCH` variable and returns 1 if the switch is on, and 0 otherwise.
+This function returns an 8-bit unsigned integer value representing whether the cruise cancel switch is pressed. It checks the value of the [`P_CRUISE_CANCEL_SWITCH`](./CALID.h#p_cruise_cancel_switch) variable and returns 1 if the switch is on, and 0 otherwise.
 
 ### `uint8 brakePedalPressed(void)`
 
-This function returns an 8-bit unsigned integer value representing whether the brake pedal is pressed. It checks the value of the `P_BRAKE_PEDAL_SWITCH` variable and returns 1 if the pedal is pressed, and 0 otherwise.
+This function returns an 8-bit unsigned integer value representing whether the brake pedal is pressed. It checks the value of the [`P_BRAKE_PEDAL_SWITCH`](./CALID.h#p_brake_pedal_switch) variable and returns 1 if the pedal is pressed, and 0 otherwise.
 
 ### `uint8 cruiseStateEnabled (void)`
 
-##### Later ROMs, `P_CRUISE_STATE_MASK_CRUISE_ENABLED` symbol is defined
+##### Later ROMs, [`P_CRUISE_STATE_MASK_CRUISE_ENABLED`](./CALID.h#p_cruise_state_mask_cruise_enabled) symbol is defined
 
-This function returns an 8-bit unsigned integer value representing whether the cruise state is enabled. It checks the value of the P_CRUISE_STATE_MASK_CRUISE_ENABLED constant and determines if the cruise control is active by performing a bitwise AND operation with the P_CRUISE_STATE variable. If the result is equal to P_CRUISE_STATE_MASK_CRUISE_ENABLED, the function returns 1, indicating that the cruise control is enabled. If the result is 0, the function returns 0, indicating that the cruise control is not enabled. If the result is neither P_CRUISE_STATE_MASK_CRUISE_ENABLED nor 0, the function returns 0.
+This function returns an 8-bit unsigned integer value representing whether the cruise state is enabled. It checks the value of the [`P_CRUISE_STATE_MASK_CRUISE_ENABLED`](./CALID.h#p_cruise_state_mask_cruise_enabled) constant and determines if the cruise control is active by performing a bitwise AND operation with the [`P_CRUISE_STATE`](./CALID.h#p_cruise_state) variable. If the result is equal to [`P_CRUISE_STATE_MASK_CRUISE_ENABLED`](./CALID.h#p_cruise_state_mask_cruise_enabled), the function returns 1, indicating that the cruise control is enabled. If the result is 0, the function returns 0, indicating that the cruise control is not enabled. If the result is neither [`P_CRUISE_STATE_MASK_CRUISE_ENABLED`](./CALID.h#p_cruise_state_mask_cruise_enabled) nor 0, the function returns 0.
 
-##### Earlier ROMs, `P_CRUISE_STATE_MASK_CRUISE_DISABLED` symbol is defined
+##### Earlier ROMs, [`P_CRUISE_STATE_MASK_CRUISE_DISABLED`](./CALID.h#p_cruise_state_mask_cruise_disabled) symbol is defined
 
-This function returns an 8-bit unsigned integer value representing whether the cruise state is enabled. It checks the value of the P_CRUISE_STATE_MASK_CRUISE_DISABLED constant and determines if the cruise control is disabled by performing a bitwise AND operation with the P_CRUISE_STATE variable. If the result is equal to P_CRUISE_STATE_MASK_CRUISE_DISABLED, the function returns 0, indicating that the cruise control is disabled. If the result is 0, the function returns 1, indicating that the cruise control is enabled. If the result is neither P_CRUISE_STATE_MASK_CRUISE_DISABLED nor 0, the function returns 0.
+This function returns an 8-bit unsigned integer value representing whether the cruise state is enabled. It checks the value of the [`P_CRUISE_STATE_MASK_CRUISE_DISABLED`](./CALID.h#p_cruise_state_mask_cruise_disabled) constant and determines if the cruise control is disabled by performing a bitwise AND operation with the [`P_CRUISE_STATE`](./CALID.h#p_cruise_state) variable. If the result is equal to [`P_CRUISE_STATE_MASK_CRUISE_DISABLED`](./CALID.h#p_cruise_state_mask_cruise_disabled), the function returns 0, indicating that the cruise control is disabled. If the result is 0, the function returns 1, indicating that the cruise control is enabled. If the result is neither [`P_CRUISE_STATE_MASK_CRUISE_DISABLED`](./CALID.h#p_cruise_state_mask_cruise_disabled) nor 0, the function returns 0.
 
 ### `uint8 siDriveState (void)`
 
@@ -81,7 +81,7 @@ This function returns an 8-bit unsigned integer value representing whether the c
 | 16 | SI_DRIVE_STATE_INTELLIGENT |
 | Other | SI_DRIVE_STATE_NONE |
 
-This function returns an 8-bit unsigned integer value representing the current state of the Si-Drive switch. It checks the value of the `P_SI_DRVIE_STATE` variable and returns a predefined value depending on the state. If the value is `3` or `16`, the function returns `SI_DRIVE_STATE_INTELLIGENT`. If the value is `1`, the function returns `SI_DRIVE_STATE_SPORT`. If the value is `2` or `8`, the function returns `SI_DRIVE_STATE_SPORT_SHARP`. Otherwise, the function returns `SI_DRIVE_STATE_NONE`.  **This function is used as array index and can produce array overrun.**
+This function returns an 8-bit unsigned integer value representing the current state of the Si-Drive switch. It checks the value of the [`P_SI_DRVIE_STATE`](./CALID.h#p_cruise_state) variable and returns a predefined value depending on the state. If the value is `3` or `16`, the function returns [`SI_DRIVE_STATE_INTELLIGENT`](./types.h#si_drive_state). If the value is `1`, the function returns [`SI_DRIVE_STATE_SPORT`](./types.h#si_drive_state)(./types.h#si_drive_state). If the value is `2` or `8`, the function returns [`SI_DRIVE_STATE_SPORT_SHARP`](./types.h#si_drive_state). Otherwise, the function returns [`SI_DRIVE_STATE_NONE`](./types.h#si_drive_state).  **This function is used as array index and can produce array overrun.**
 
 ### `uint8 globalMapSwitchSource (void)`
 
