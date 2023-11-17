@@ -35,18 +35,30 @@ This function returns an 8-bit unsigned integer value representing the current s
 
 Finally, the function sets the global map switch state in RAM and returns the calculated value. **This function is used as array index and can produce array overrun.**
 
-### `uint8 overtakeMapSwitch(void)`
+### `uint8 overtakeMapConditionsMet(void)`
 
 | Accelerator pedal \ Cruise Cansel switch | Off | On |
 |---|---|---|
 | **<= 25%** | 0 | 0 |
-| **> 25%** | 0 | LUT_OVERTAKE_MAP_COLUMN_NUMBER |
+| **> 25%** | 0 | Result of [`overtakeMapNumber()`](./map_switch.c#uint8-overtakemapnumbervoid) function call |
 
-This function returns an 8-bit unsigned integer value representing the current state of the overtake map switch. It determines the source of the overtake map switch by checking the value of the [`CFG_OVERTAKE_BUTTON_SWITCH_SOURCE`](./global_vars.c#volatile-const-uint8-cfg_overtake_button_switch_source) constant. Depending on the source, the function may call the [`cruiseCancelPressed()`](./map_switch.c#uint8-cruisecancelpressedvoid) function to determine if the cruise cancel switch is pressed and the accelerator pedal value is above a certain threshold. If the conditions are met, the function returns a predefined column number. Otherwise, it returns zero.  **This function is used as array index and can produce array overrun.**
+If the cruise cancel switch is pressed and the accelerator pedal value is above a certain threshold, overtake conditions are met and this function returns 1. otherwise it return 0.
+
+### `uint8 overtakeMapNumber(void)`
+
+This function returns [`LUT_OVERTAKE_MAP_COLUMN_NUMBER`](./macros.h#lut_overtake_map_column_number) constant representing number of map that is an Overtake map.
+
+### `uint8 overtakeMapSwitch(void)`
+
+This function returns an 8-bit unsigned integer value representing the current state of the overtake map switch. It determines the source of the overtake map switch by checking the value of the [`CFG_OVERTAKE_BUTTON_SWITCH_SOURCE`](./global_vars.c#volatile-const-uint8-cfg_overtake_button_switch_source) constant. Depending on the source, the function may call the [`overtakeMapConditionsMet()`](./map_switch.c#uint8-overtakemapconditionsmetvoid) function to determine if overtake conditions are met. If the conditions are met, the function calls [`overtakeMapNumber()`](./map_switch.c#uint8-overtakemapnumbervoid) and returns a predefined column number. Otherwise, it returns zero.  **This function is used as array index and can produce array overrun.**
 
 ### `uint8 cruiseCancelPressed(void)`
 
 This function returns an 8-bit unsigned integer value representing whether the cruise cancel switch is pressed. It checks the value of the `P_CRUISE_CANCEL_SWITCH` variable and returns 1 if the switch is on, and 0 otherwise.
+
+### `uint8 brakePedalPressed(void)`
+
+This function returns an 8-bit unsigned integer value representing whether the brake pedal is pressed. It checks the value of the `P_BRAKE_PEDAL_SWITCH` variable and returns 1 if the pedal is pressed, and 0 otherwise.
 
 ### `uint8 cruiseStateEnabled (void)`
 
