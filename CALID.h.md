@@ -149,3 +149,39 @@ Accelerator pedal angle variable RAM address.
 #### `P_ACCELERATOR_PEDAL_ANGLE`
 
 Pointer to accelerator pedal angle variable.
+
+#### `P_BRAKE_PEDAL_SWITCH_ADDRESS`
+
+Brake pedal switch variale RAM address.
+
+#### `P_BRAKE_PEDAL_SWITCH`
+
+Pointer to brake pedal switch variable.
+
+#### `P_ENGINE_LOAD_ADDRESS`
+
+Engine load variable RAM address.
+
+#### `P_ENGINE_LOAD`
+
+Pointer to engine load variable.
+
+#### `P_FBKC_ADDRESS`
+
+Feedback knock correction variable RAM address.
+
+#### `P_FBKC`
+
+Pointer to feedback knock correction variable.
+
+#### `ORIG_CEL_TRIGGER_OUTER_FUNCTION_ADDRESS`
+
+This is address of function that contains call of ROM's CEL trigger function. Interception of CEL trigger function itself is impossible by technical reason.
+
+#### `P_CEL_LIGHT_STATUS_OEM_ADDRESS`
+
+ROM's CEL dashboard light variable address.
+
+#### `P_CEL_LIGHT_STATUS_OEM`
+
+Pointer to ROM's CEL dashboard light variable. This variable is used to copy ROM CEL status to 2boot internal variable to implement CEL flashing correctly. When flash hacks enabled, ROM does not use this variable to turn on and off CEL light.
