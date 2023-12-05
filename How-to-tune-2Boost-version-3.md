@@ -88,6 +88,22 @@ When `Disabled` selected, 2Boost maps not used. When `Cruise On/Off` selected, 2
 
 No additional accelerator pedal tables exists. Tune stock ROM tables instead.
 
+#### Speed Density
+
+`2Boost - Speed Density` group contains Speed Density settings and tables.
+
+`Enable Speed Density` table is responsible for enabling / disabling 2Boost Speed Density mass airflow calculation algorithm.
+
+`MAF/SD Blending mode` controls MAF/SD blending. When Disabled selected, no MAF/SD blending is done. When Enabled selected, airflow mass from MAF and SD blends according to `MAF/SD Blending` table.
+
+`Engine Displacement` table contains engine displacement in litres.
+
+`Volumetric Efficiency` table describes volumetric efficiency of the engine.
+
+`VE Tip-in Compensation` contains tip-in multiplier (in percents) applied to mass airflow calculated by Speed Density algorithm.
+
+`MAF/SD Blending` table contains blending multiplier. When Blending enabled, resulting air mass calculated by the formula: `Air Mass =  MAF*(1 - BlendValue) + SD*BlendValue`
+
 #### Overtake button control
 
 `Overtake Button Input` controls whether to use or not Overtake button and what button is used as Overtake button.
