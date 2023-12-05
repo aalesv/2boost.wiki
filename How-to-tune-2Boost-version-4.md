@@ -116,3 +116,7 @@ No additional accelerator pedal tables exists. Tune stock ROM tables instead.
 `Minimum Accelerator pedal angle` sets minimum level of accelerator pedal for enabling Overtake mode (together with Overtake button pressed, of course).
 
 All overtake maps are similar as other ROM maps but they are used only when Overtake button conditions are met. Tune them as regular maps.
+
+#### CEL Flash
+
+To enable CEL Flash please enable **both** `CEL Flash Hack #1` and `CEL Flash Hack #2`
