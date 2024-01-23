@@ -8,7 +8,7 @@ There are two major types of ROMs for SH7055/SH7058 based ECUs that differs sign
 
 Disassemble ROM. Then mark up ROM, for example with XmlToIdc.exe
 
-[Creating header file for earlier ROM](./How-to-add-new-CAL-ID-to-project-(2Boost-version-4.x)#creating-header-file-for-earlier-rom)
+[Creating header file for earlier ROM](#creating-header-file-for-earlier-rom)
 
 [Creating header file for later ROM](#creating-header-file-for-later-rom)
 
