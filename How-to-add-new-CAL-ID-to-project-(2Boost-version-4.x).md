@@ -6,7 +6,7 @@ There are two major types of ROMs for SH7055/SH7058 based ECUs that differs sign
 
 ### Preparation
 
-Disassemble ROM. Then mark up ROM, for example with XmlToIdc.exe
+Disassemble ROM. Then mark up ROM, for example with XmlToIdc.exe or [DefToIdc.exe](https://github.com/aalesv/DefToIdc8)
 
 [Creating header file for earlier ROM](#creating-header-file-for-earlier-rom)
 
