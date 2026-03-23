@@ -24,6 +24,8 @@ Edit `Makefile` (not needed if you installed 2Boost Toolchain):
 
 * Edit `SFK` variable so that it contains full path to `sfkx64.exe`
 
+* Edit `PYTHON_PATH` and/or `PYTHON_BIN` variables so that they contain full path to python binary and ints name. You can also do it in command line, for example `make all PYTHON=C:\python3.9\python.exe`
+
 ### Build
 
 Copy your ROM to `ROM\` folder of 2Boost sources and rename it with corresponding CAL id. For example if your ROM has CAL ID A8DK100P, rename it to `A8DK100P.bin`
