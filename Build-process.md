@@ -82,6 +82,12 @@ Path to ROM that will be copied to build dir and patched. If you whant to use RO
 
 <u>Do not set `orig-rom` when building all targets.</u>
 
+#### `PYTHON`
+
+Path to python executable.
+
+`make all PYTHON=C:\python3.9\python.exe`
+
 #### `SFK`
 
 Path to [Swiss File Knife](https://sourceforge.net/projects/swissfileknife/) binary.
