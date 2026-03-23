@@ -1,10 +1,12 @@
 ### Limitations
 
-Build process currently tested under Debian Linux running on Windows Subsystem for Linux (WSL) version 2 and under Windows. If operating system is incorrectly detected (most likely it will happen when using Cygwin) set `WINDOWS` variable to 0 if environment is Unix-like and 1 for Windows-like environment. For example run `make YOUR_CAL_ID WINDOWS=0` when using Cygwin.
+Build process currently tested under Cygwin, Debian Linux running on Windows Subsystem for Linux (WSL) version 2 and under Windows. If operating system is incorrectly detected, set `WINDOWS` variable to 0 if environment is Unix-like and 1 for Windows-like environment. For example run `make YOUR_CAL_ID WINDOWS=0` when using Unix-like environment.
 
 ### Install required software
 
-Install [GCC 12.2](https://gcc.gnu.org/) (preferred) and [Binutils 2.4.0](https://www.gnu.org/software/binutils/) (preferred) or install [GNUSH toolchain](https://llvm-gcc-renesas.com/) (not recommended but supported).
+Install [2Boost Toolchain](https://github.com/aalesv/2boost-toolchain) (preferred) - download and unpack to a directory. Then please skip to the next chapter.
+
+If you don't want to use 2Boost Toolchain, please install [GCC 12.3](https://gcc.gnu.org/) and [Binutils 2.4.0](https://www.gnu.org/software/binutils/)  or install [GNUSH toolchain](https://llvm-gcc-renesas.com/) (not recommended but supported).
 
 If you have HEW (High-performance Embedded Workshop) by Renesas installed most likely GNUSH toolchain is already installed.
 
@@ -16,7 +18,7 @@ Add path to `make` utility to PATH environment variable
 
 Get 2Boost sources
 
-Edit `Makefile`:
+Edit `Makefile` (not needed if you installed 2Boost Toolchain):
 
 * Edit `WINROOT` (if you are using Windows) variable or `NIXROOT` (if you are using *nix) variable so that it contains full path to toolchain root folder. You can also set these variables in command line, for example `make all NIXROOT=/usr/local/sh-toolchain`
 
