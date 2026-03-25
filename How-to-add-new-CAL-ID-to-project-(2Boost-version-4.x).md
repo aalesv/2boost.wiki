@@ -731,7 +731,7 @@ Put ROM_HOLE definition in `include\target\CALID.txt` (this file will be include
 
 ### Building ROM
 
-Build ROM as described in [How to build](./How-to-build) section. Take a look at the addresses of objects, you'll need them when creating defs.
+Build ROM as described in [How to build](./How-to-build) section. Since version 4.02 definitions are created during build process, so if you did not set up a XML template for definitions (see [below how to do this](#create-xml-template)), build may fail at creating definitions step. Please prepare definitions template and rebuild. 
 
 ### Creating RomRaider definitions
 
@@ -745,27 +745,15 @@ First create base definitions file for your CAL ID.
 
 * Delete `internalidaddress` and `internalidstring` tags.
 
-Then create definitions for your CAL ID.
+Then create definitions for your CAL ID. <a name="create-xml-template"></a>Since version 4.02 definitions are created in semi-automatic mode. It means that definitions are created during build process taking definition template located at `xml\target\CALID.xml` and data from resulting binary ROM file. A script fills most of data, but some some remains empty and must be filled by hand.
 
-* Make a copy of base definitions for your CAL ID you just created
+* Copy `xml\defs_template.xml` to `xml\target\CALID.xml` and delete unneeded tables. Or if new CALID is close to one of already defined ROMs, you can copy one of the templates located in `xml\target` directory.
 
-* Set `base` to `2Boost CALID`, for example `<rom base="2BOOST A8DH100P">`
+* Rebuild or run `make defs CALID=YOUR-CAL-ID` to rebuild definitions only. `build\2Boost-YOUR-CAL-ID.xml` file will be created in case of success.
 
-* Rename `xmlid` to `<xmlid>2Boost CALID MAJOR_VERSION</xmlid>`, where MAJOR_VERSION is major version number, for example `0002` for 2Boost ver 2.x
+* Copy its content into `xml\RR_2BOOST.xml` file.
 
-* Set `internalidaddress` tag to address of `_VERSION` object
-
-* Set `internalidstring` tag identical to `xmlid` tag
-
-* Delete all tables from this definition
-
-* Add `Map Switch Input` table. Get `storageaddress` from build script output.
-
-* Add `Boost Target Hack` table definition. Set `storageaddress` tag to mod enable switch address you wrote down in the "Creating header file" step. Set `data` for enable state equal to address of entry point (it prints during mod build process). Set `data` for disable state equal to calc 3D function address.
-
-* Add tables named "Target Boost map 1" and "Target Boost map 2" if you have 512Kb ROM and "Target Boost map 1 " and "Target Boost map 2 " (with space at end) if you have 1Mb non-Si-Drive ROM and "Target Boost map SI-DRIVE Intelligent", "Target Boost map SI-DRIVE Sport" and "Target Boost map SI-DRIVE Sport Sharp" if your ROM supports Si-Drive. Use addresses from build script output. Specify correct table size.
-
-* Do the same with the rest of the tables. Set correct entry points for different types of hack - 2D, 3D, Mass Airflow and CEL Flash.
+* Check and set correct entry points (`Enable` and `Disable` states) for different types of hack - 2D, 3D, Mass Airflow and CEL Flash.
 
 * `CEL Flash Hack #2` substitutes variable, so do like you do with subroutines, but with the variable address.
 
