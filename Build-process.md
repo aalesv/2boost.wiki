@@ -31,9 +31,9 @@ During build, all intermediate files are placed into build directory.
 
 Symbols, variables and other settings specific to each Cal Id, contain in corresponding header file `include\target\*.h`. This header is included in every source file by `-include` GCC parameter at compile time (that's why unused static variables may appear). All `src\*.c` files compile and then link into one file named `2Boost-CALID.out` aligned at entry point. Entry point takes from corresponding `include\target\CALID.txt` file.
 
-Then all unneeded strips and file converts to true binary named `CALID.bin` ready to patch.
+Then all unneeded is stripped and file is converted to true binary named `CALID.bin` ready to patch.
 
-Original ROM file copies from `ROM` directory (can be changed by setting `orig-rom` variable) to build directory and renames to `CALID-patched.bin`.
+Original ROM file is copied from `ROM` directory (can be changed by setting `orig-rom` variable) to build directory and is renamed to `CALID-patched.bin`.
 
 <u>By default, no patching is done</u> and this is indicated by word 'simulating' in command output:
 
@@ -78,6 +78,12 @@ Controls if ROM will be actually patched. Empty by default, so no patching is do
 
 Path to ROM that will be copied to build dir and patched. If you whant to use ROM that is not located in `.\ROM` dir, set this variable:
 
+If you are using 2Boost Toolchain:
+
+`make A2WC420F orig-rom=/cygdrive/c/temp/read-image.bin`
+
+If you are using GNUSH Toolchain:
+
 `make A2WC420F orig-rom=C:\temp\read-image.bin`
 
 <u>Do not set `orig-rom` when building all targets.</u>
@@ -94,7 +100,7 @@ Path to [Swiss File Knife](https://sourceforge.net/projects/swissfileknife/) bin
 
 #### `ROOT`
 
-Path to GNU SH toolchain root. Override it when path is incorrectly detected. Setting `WINDOWS` variable may also help.
+Path to toolchain root. Override it when path is incorrectly detected. Setting `WINDOWS` variable may also help.
 
 #### `TOP_LEVEL_REORDER_TARGET_LIST`
 
@@ -108,7 +114,7 @@ User specified compiler flags. Empty by default. Useful to define symbols withou
 
 #### `WINDOWS`
 
-Indicates that this is Windows system or not. Equals `1` if Windows, all other values including empty if non-Windows (assuming  *nix). Autodetected, but can be overridden. This is useful for environments like Cygwin where OS can not be correctly detected.
+Indicates that this is Windows system or not. Equals `1` if Windows, all other values including empty if non-Windows (assuming  *nix). Autodetected, but can be overridden. This is useful for environments where OS can not be correctly detected.
 
 #### `WSL`
 

@@ -52,6 +52,12 @@ You can specify `orig-rom=path\to\your\rom.bin` instead of copying it to `ROM\` 
 
 Example:
 
+If you are using 2Boost Toolchain:
+
+`make A8DK100P orig-rom=/cygdrive/c/temp/read-image.bin DOPATCH=-yes`
+
+If you are using GNU SH toolchain
+
 `make A8DK100P orig-rom=c:\temp\read-image.bin DOPATCH=-yes`
 
 will produce `build\A8DK100P-patched.bin`
