@@ -20,4 +20,4 @@ Contains sources and main linker script file.
 
 #### xml
 
-Contains ROM definitions files.
+Contains ROM definitions files and templates. Templates for a specific ROM are located in `xml\target`.
