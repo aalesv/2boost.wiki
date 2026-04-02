@@ -755,7 +755,7 @@ Then create definitions for your CAL ID. <a name="create-xml-template"></a>Since
 
 * Check and set correct entry points (`Enable` and `Disable` states) for different types of hack - 2D, 3D, Mass Airflow and CEL Flash.
 
-* `CEL Flash Hack #2` substitutes variable, so do like you do with subroutines, but with the variable address.
+* `CEL Flash Hack #2` substitutes variable, so do like you do with subroutines, but with the variable address. Enable address is `RAM_VARIABLES.celLightIsOn` address. It equals to `RAM_HOLE + 3`.
 
 Test your defs.
 
