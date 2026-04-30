@@ -58,4 +58,6 @@ Lookup tables are used to simplify the code.
 
 [Build process](./Build-process)
 
+[Scripts](./Scripts)
+
 [Source code documentation](./Source-code-documentation)
