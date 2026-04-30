@@ -1,0 +1,1 @@
+[prepare_defs.py](./prepare_defs.py) Script that generates definition from a template
