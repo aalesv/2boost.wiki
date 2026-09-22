@@ -2,12 +2,12 @@
 prepare_defs.py - Prepare XML definitions for RomRaider from a `readelf` symbol dump
 
 #### SYNOPSIS
-       prepare_defs.py [OPTION]... -t TEMPLATE [INPUT] [OUTPUT]
+       prepare_defs.py [OPTION]... -t TEMPLATE [-i INPUT] [-o OUTPUT]
 
 #### DESCRIPTION
 Converts a RomRaider XML definition template into an XML
 definitions file by populating it with symbol information
-from a readelf output.  readelf - the GNU tool for
+from a `readelf` output.  `readelf` - the GNU tool for
 displaying information about ELF files - is typically
 invoked with: `readelf --wide -s <binary_file>`
 
@@ -103,14 +103,14 @@ The tool modifies the template XML by applying command‑line options that direc
     * If it starts with `_tbl` and ends with `_y_axis`, `sizey` attribute of parent tag is set`sizey = object_size / 4`
 * If `id-extended` attribute is set for any tag and it's equal to object name taken from `readelf` output:
     * Attribute named with `output-attribute` value is set to value of `output-attribute-value` attribute.
-    * `element-size` is used in calculations; if unspecified, it set to `4`.
+    * `element-size` is used in calculations; if unspecified, it's set to `4`.
     * `output-attribute-value` can contain following variables:
     
         |Variable name|Variable meaning|
         |---|---|
         |`{address}`|address of object|
-        |`{address_movi20s}`|address of object prepared for `movi20s` instruction (only for SH72531 CPU, see CPU manual for details): `address >> 8`. Only addresses up to `0x007FFF00` are supported for now.|
-        |`{address_split2}`|address split with spaces by groups of two: `deadbeef` -> `de ad be ef`|
+        |`{address_movi20s}`|address of object prepared for `movi20s` instruction (only for SH72531 CPU, see CPU manual for details): `address >> 8`. Address is split with spaces by groups of two: `deadbeef` -> `de ad be ef`. Only addresses up to `0x007FFF00` are supported for now.|
+        |`{address_split2}`|address is split with spaces by groups of two: `deadbeef` -> `de ad be ef`|
         |`{name}`|name of object|
         |`{number_of_elements}`|number of elements, `number_of_elements=size/element_size`. Doesn't check if they are evenly divisible.|
         |`{size}`|size of object in bytes|
