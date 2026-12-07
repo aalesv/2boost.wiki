@@ -70,7 +70,7 @@ and correct it manually (see [CAVEATS](#CAVEATS)).
 
        --default-output-attribute-value=<string>
               Set the default value for the output-attribute
-              attribute. No default value is defined.
+              attribute. Default is "{address_split2}".
 
 #### EXAMPLES
 Example 1: Process readelf output from a file, using a
