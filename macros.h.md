@@ -24,7 +24,11 @@ Number of auto-generated tables for each hack section. Does not take into accoun
 
 #### `ROM_CODE`
 
-Defines ROM code section. All functions that belong to the regular code should use this section definition. The symbol is defined via [`LD_SECTION`](./macros.h#ld_sectionsection-align) macro. Section name must correspond to name specified in linker script [`2boost.txt`](./2boost.txt).
+Defines ROM code section. All functions that belong to the regular code (except entry points) should use this section definition. The symbol is defined via [`LD_SECTION`](./macros.h#ld_sectionsection-align) macro. Section name must correspond to name specified in linker script [`2boost.txt`](./2boost.txt).
+
+#### `ROM_CODE_SD`
+
+Defines ROM speed density code section. All functions that belong to the speed density code (except entry points) should use this section definition. The symbol is defined via [`LD_SECTION`](./macros.h#ld_sectionsection-align) macro. Section name must correspond to name specified in linker script [`2boost.txt`](./2boost.txt).
 
 #### `ROM_CONFIG`
 
