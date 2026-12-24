@@ -18,7 +18,7 @@ All data must be placed inside this section.
 
 All regular function (and constants) must be placed inside this section. There is some limitations due to the feature of BRZ ROMs:
 
-* This section must begins with the Speed Density calculation function
+* This section must begin with the Speed Density calculation function
 * This section must be aligned at 0x100 for BRZ ROM
 
 #### ROM_HOLE_EXTERNAL_LIB
